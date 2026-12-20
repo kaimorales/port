@@ -12,6 +12,7 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.refs, self.ids, self.h1s, self.h2s = [], set(), [], []
         self.meta_names, self.meta_props, self.canonicals = {}, {}, []
+        self.images, self.blank_links = [], []
         self.charset = None
         self.main_count, self.script_count = 0, 0
         self.lang = None
@@ -37,6 +38,10 @@ class Page(HTMLParser):
                 self.meta_props[attrs['property']] = attrs['content']
         elif tag == 'link' and attrs.get('rel') == 'canonical' and attrs.get('href'):
             self.canonicals.append(attrs['href'])
+        elif tag == 'img':
+            self.images.append(attrs)
+        elif tag == 'a' and attrs.get('target') == '_blank':
+            self.blank_links.append(attrs)
         elif tag == 'main':
             self.main_count += 1
         elif tag == 'script':
@@ -78,6 +83,20 @@ class SiteTests(unittest.TestCase):
                 target = (file.parent / unquote(url.path)).resolve() if url.path else file
                 self.assertTrue(target.is_relative_to(ROOT))
                 self.assertTrue(target.is_file(), f'Missing local target: {ref}')
+                if url.fragment:
+                    self.assertIn(url.fragment, page.ids, f'Missing fragment target: {ref}')
+
+    def test_images_and_external_links_have_required_attributes(self):
+        page = Page(ROOT / 'index.html')
+        for img in page.images:
+            with self.subTest(src=img.get('src')):
+                self.assertTrue((img.get('alt') or '').strip())
+                self.assertTrue(img.get('width', '').isdigit())
+                self.assertTrue(img.get('height', '').isdigit())
+        for link in page.blank_links:
+            with self.subTest(href=link.get('href')):
+                rel_tokens = set((link.get('rel') or '').split())
+                self.assertTrue({'noopener', 'noreferrer'}.issubset(rel_tokens))
 
     def test_metadata_matches_cname(self):
         domain = (ROOT / 'CNAME').read_text().strip()
