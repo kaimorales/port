@@ -16,6 +16,7 @@ Open http://127.0.0.1:8765/.
 - `styles.css`: minimal stylesheet
 - `banner.jpg`: header painting
 - `CNAME`: custom domain for GitHub Pages
+- `tests/test_site.py`: structure, metadata, accessibility, and link checks
 
 ## Verify
 
