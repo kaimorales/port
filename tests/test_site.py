@@ -11,6 +11,8 @@ class Page(HTMLParser):
     def __init__(self, file):
         super().__init__(convert_charrefs=True)
         self.refs, self.ids, self.h1s, self.h2s = [], set(), [], []
+        self.meta_names, self.meta_props, self.canonicals = {}, {}, []
+        self.charset = None
         self.main_count, self.script_count = 0, 0
         self.lang = None
         self._tag = None
@@ -26,6 +28,15 @@ class Page(HTMLParser):
             self.ids.add(attrs['id'])
         if tag == 'html':
             self.lang = attrs.get('lang')
+        elif tag == 'meta':
+            if attrs.get('charset'):
+                self.charset = attrs['charset'].lower()
+            if attrs.get('name') and attrs.get('content'):
+                self.meta_names[attrs['name']] = attrs['content']
+            if attrs.get('property') and attrs.get('content'):
+                self.meta_props[attrs['property']] = attrs['content']
+        elif tag == 'link' and attrs.get('rel') == 'canonical' and attrs.get('href'):
+            self.canonicals.append(attrs['href'])
         elif tag == 'main':
             self.main_count += 1
         elif tag == 'script':
@@ -67,6 +78,23 @@ class SiteTests(unittest.TestCase):
                 target = (file.parent / unquote(url.path)).resolve() if url.path else file
                 self.assertTrue(target.is_relative_to(ROOT))
                 self.assertTrue(target.is_file(), f'Missing local target: {ref}')
+
+    def test_metadata_matches_cname(self):
+        domain = (ROOT / 'CNAME').read_text().strip()
+        expected_url = f'https://{domain}/'
+        page = Page(ROOT / 'index.html')
+        self.assertEqual(page.charset, 'utf-8')
+        self.assertIn('viewport', page.meta_names)
+        self.assertIn('description', page.meta_names)
+        self.assertEqual(page.canonicals, [expected_url])
+        self.assertEqual(page.meta_props.get('og:type'), 'website')
+        self.assertEqual(page.meta_props.get('og:title'), 'Kai Murakami Morales')
+        self.assertIn('og:description', page.meta_props)
+        self.assertEqual(page.meta_props.get('og:url'), expected_url)
+        og_image = page.meta_props.get('og:image', '')
+        self.assertTrue(og_image.startswith(expected_url), f'Unexpected og:image URL: {og_image}')
+        image_path = ROOT / unquote(urlsplit(og_image).path).lstrip('/')
+        self.assertTrue(image_path.is_file(), f'Missing og:image asset: {image_path}')
 
 
 if __name__ == '__main__':
