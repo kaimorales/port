@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What improved my AI code reviewer, and what wasted tokens — Kai Murakami Morales</title>
+  <meta name="description" content="Testing Kansa against stock Codex, unconditional verification, and extra-high reasoning across 25 unseen pull requests from Validation Bench v0.1.">
+  <link rel="canonical" href="https://kmurakami.com/writing/kansa/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What improved my AI code reviewer, and what wasted tokens">
+  <meta property="og:description" content="Testing Kansa against stock Codex, unconditional verification, and extra-high reasoning across 25 unseen pull requests from Validation Bench v0.1.">
+  <meta property="og:url" content="https://kmurakami.com/writing/kansa/">
+  <meta property="og:image" content="https://kmurakami.com/banner.jpg">
+  <link rel="stylesheet" href="../../styles.css?v=8">
+</head>
+<body class="article">
+  <main>
+    <p class="back"><a href="../../">&larr; Kai Murakami Morales</a></p>
+
+    <h1>What improved my AI code reviewer, and what wasted tokens</h1>
+    <p class="meta">Kai Murakami Morales · December 2026</p>
+
+    <p>When I started building <a href="https://kansa.sh/" target="_blank" rel="noopener noreferrer">Kansa</a>, an open-source CLI that runs code reviews through your existing AI coding agent, I assumed better reviews meant spending more inference. My first instinct was to run two reviewers in parallel, or pay a second model to inspect every finding before Kansa posted under my GitHub account.</p>
+
+    <p>Across 25 unseen pull requests from 11 repositories in <a href="https://github.com/greptileai/validation-bench/tree/96e5d54709397244b9b21899fdb4e7fa8e823dd3" target="_blank" rel="noopener noreferrer">Validation Bench v0.1</a>, the cheapest Kansa setup beat both of the heavier ones. It also beat stock Codex on recall and precision, cutting clear false alarms from five down to one.</p>
+
+    <h2>What changed before the model ran</h2>
+
+    <p>Stock <code>codex exec review</code> starts with a branch diff and the PR description, then leaves the model to explore the repository from scratch. Before Kansa invokes the model, it checks out the commit into a clean worktree, uses Tree-sitter to pair changed definitions with callers in untouched files, and pulls recent commit history for the edited paths.</p>
+
+    <p>Kansa also adds short diff-driven investigation prompts and checks every returned source quote against Git objects before deciding whether a comment belongs inline or in the summary. None of those steps add a model call, yet they change where the model spends its attention once the review starts.</p>
+
+    <p>You can see that difference on a <a href="https://github.com/microsoft/vscode/blob/1a6b69ee5552a91d6fff9ac8e9ec1e56527afe43/src/vs/platform/agentHost/browser/agentHostConnectionsService.ts#L188" target="_blank" rel="noopener noreferrer">VS Code pull request</a> that touched 86 files. One line changed how the workbench turned a session resource into a backend session URI by reusing the existing URI and swapping its scheme.</p>
+
+    <pre><code><span class="diff-del">- backendSession: AgentSession.uri(backendProvider, rawSessionId),</span>
+<span class="diff-add">+ backendSession: sessionResource.with({ scheme: backendProvider }),</span></code></pre>
+
+    <p>When a user opens a peer chat inside a session, the editor encodes the chat selector in the URI fragment, so the resource looks like <code>agent-host-codex:/s#peer</code>. Swapping only the scheme turns that into <code>codex:/s#peer</code>, even though the host keys the session as <code>codex:/s</code>, so downstream subscribers lose track of the owning session.</p>
+
+    <p>Kansa caught that high-priority bug on its first pass while stock Codex missed it. Kansa's comment stopped at the broken subscription key, whereas the benchmark traced a second-order consequence in which a mismatched key could register a second session over shared storage and wipe chats from the first.</p>
+
+    <p>Even with that narrower diagnosis, pointing the model toward cross-file callers got it to the right line inside an 86-file patch.</p>
+
+    <h2>Why checking every review rarely paid for itself</h2>
+
+    <p>Early in development, I tested two ways of throwing extra calls at a pull request. Running two identical parallel passes of the same model was the first dead end, because 53 of 56 proposed findings in an early sweep turned out to be duplicates.</p>
+
+    <p>Next, I paired two different models in sequence. GPT-6.2 Astra ran the first pass at high effort, and GPT-6.2 Sol checked every proposed finding against the checkout before anything posted (Verified), with a third setup that also pushed Astra to extra-high reasoning effort (Deep).</p>
+
+    <p>For the shipped default (Kansa), I took a narrower approach and called Sol only when Astra returned zero findings. I ran stock Codex and all three Kansa setups once per PR across 25 untouched pull requests from 11 repositories that excluded Home Assistant and every PR I had looked at during development.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Setup</th>
+            <th class="num">P0/P1</th>
+            <th class="num">All issues</th>
+            <th class="num">Strict GT</th>
+            <th class="num">Judged prec.</th>
+            <th class="num">Rej.</th>
+            <th class="num">Med. time</th>
+            <th class="num">Est. cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Stock Codex</td>
+            <td class="num">24/31</td>
+            <td class="num">74/167</td>
+            <td class="num">59.2%</td>
+            <td class="num">86.4%</td>
+            <td class="num">5</td>
+            <td class="num">93.4 s</td>
+            <td class="num">$0.88</td>
+          </tr>
+          <tr class="highlight">
+            <td>Kansa (empty fallback)</td>
+            <td class="num">25/31</td>
+            <td class="num">79/167</td>
+            <td class="num">66.9%</td>
+            <td class="num">92.4%</td>
+            <td class="num">1</td>
+            <td class="num">118.2 s</td>
+            <td class="num">$1.05</td>
+          </tr>
+          <tr>
+            <td>Verified (check every PR)</td>
+            <td class="num">22/31</td>
+            <td class="num">77/167</td>
+            <td class="num">60.6%</td>
+            <td class="num">92.9%</td>
+            <td class="num">1</td>
+            <td class="num">218.3 s</td>
+            <td class="num">$1.36</td>
+          </tr>
+          <tr>
+            <td>Deep (extra-high + check)</td>
+            <td class="num">24/31</td>
+            <td class="num">77/167</td>
+            <td class="num">52.8%</td>
+            <td class="num">90.1%</td>
+            <td class="num">4</td>
+            <td class="num">374.9 s</td>
+            <td class="num">$2.08</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>These are the <a href="https://github.com/kaimorales/kansa/blob/main/docs/benchmark-data/README.md#original-comparison" target="_blank" rel="noopener noreferrer">original December 29 runs</a>. Judged precision combines ground-truth matches with unmatched comments that both Sol and Gemini 4 Neon independently accepted as P0, P1, or P2 bugs on the diff.</p>
+
+    <p>The table exposed a precision ceiling I had not expected. Because Kansa's single pass already reached 92.4% judged precision (109 of 118 comments) with only one comment rejected by both judges, asking Sol to inspect every comment in Verified lifted precision by half a point to 92.9% (118 of 127) while adding 100 seconds to the median review.</p>
+
+    <p>Checking every review also could not rescue bugs that never appeared on the proposal list. On the VS Code pull request, Verified ran its own separate first pass, proposed ten findings without mentioning the session key, and handed those ten items to Sol. Sol checked every proposal accurately, yet the missing key never came up because it was never in front of the verifier.</p>
+
+    <h2>Where a second model earned its keep</h2>
+
+    <p>The second model paid off when I used it only on the silent failure mode, where the first model clears a pull request with zero findings. Across the 25 benchmark PRs, Astra came back empty once, on a <a href="https://github.com/dotnet/runtime/pull/132807" target="_blank" rel="noopener noreferrer">.NET runtime pipeline change</a> that added a Helix job monitor.</p>
+
+    <p>Kansa triggered Sol on that empty result. Sol traced the <code>DotNet-HelixApi-Access</code> variable import into <code>eng/common/core-templates/job/job.yml</code>, saw that it is job-scoped rather than pipeline-wide, and caught the PR's high-priority bug for $0.46 across both calls.</p>
+
+    <p>That matched an earlier 27-PR test across 27 distinct repositories before I shipped v1. On another .NET runtime change where Astra returned nothing, the same empty-review fallback traced NativeAOT array allocation into LoongArch64 assembly in <code>AllocFast.S</code> and caught an <code>ld.h</code> instruction sign-extending a 65,535-byte element size to <code>-1</code>.</p>
+
+    <p>Triggering Sol only on clean reviews kept the extra latency off 24 of 25 PRs while catching the quiet misses a single pass hides.</p>
+
+    <h2>The cap bug hiding inside my own benchmark</h2>
+
+    <p>Looking only at the summary table, extra-high reasoning in Deep looks like a bad trade. It cost $2.08 per review, took over four minutes longer at the median than Kansa, and ended up with 24 of 31 high-priority issues, one fewer than the $1.05 default.</p>
+
+    <p>Inspecting the saved decisions told a different story. Astra at extra-high effort caught 26 of 31 high-priority issues (83.9%) and 91 of 167 total labeled bugs, and Sol verified all 26 of those high-priority findings.</p>
+
+    <p>Kansa's own 12-comment cap then withheld two verified high-priority bugs because the model labeled them medium severity on large diffs. One was a shared-INI race in a 67-file <a href="https://github.com/grafana/grafana/pull/130512" target="_blank" rel="noopener noreferrer">Grafana change</a>, and the other was a missing Codex install step in a 40-file <a href="https://github.com/paperclipai/paperclip/pull/11237" target="_blank" rel="noopener noreferrer">Paperclip change</a>.</p>
+
+    <p>The same 12-comment limit explained the single high-priority bug stock Codex caught that Kansa missed. On that Grafana pull request, Kansa filled all 12 comment slots and stopped short, whereas stock Codex had no cap and posted the INI race.</p>
+
+    <p>That result changed how I think about spending extra inference on large pull requests. Keeping Astra at high effort on small diffs and stepping up to extra-high only on large diffs (at least 10 files or over 30 KB), without letting a fixed 12-comment cap clip big reviews, looks stronger than verifying every PR unconditionally.</p>
+
+    <p>Recombining our saved Kansa runs on small PRs with the saved uncapped extra-high first passes on large PRs reached 27 of 31 high-priority issues (87.1%) and 90.7% judged precision at an estimated $1.62 per review. That hybrid still needs its own clean live run before I treat it as a benchmark score.</p>
+
+    <h2>Limits and what I would test next</h2>
+
+    <p>This evaluation has boundaries that matter if you compare it against the public <a href="https://validationbench.com/#leaderboard" target="_blank" rel="noopener noreferrer">Validation Bench leaderboard</a>. Twenty-five pull requests is a small subset of the full 168-PR benchmark, each setup got one run per PR rather than three, and our local judges (Sol and Gemini 4 Neon) differ from the leaderboard's judge.</p>
+
+    <p>Sol also matched comments to ground-truth labels and helped judge unmatched comments, including its own fallback comment on .NET runtime #132807, where it matched both its own comment and stock Codex's comment to the same high-priority issue.</p>
+
+    <p>In the four-way comparison table, Verified and Deep ran separate first passes and accepted findings down to 50% confidence instead of 75%. The table compares end-to-end setups rather than isolating verification on its own.</p>
+
+    <p>To isolate verification cleanly next, I would freeze one first pass per PR and split the second-call budget two ways. One copy of a second model would verify the saved proposal list while a fresh copy reviewed the raw diff independently under the same time limit, so I could measure how many high-priority bugs each adds or drops alongside the extra comments a maintainer has to read.</p>
+
+    <hr>
+
+    <p class="links">
+      <a href="https://kansa.sh/" target="_blank" rel="noopener noreferrer">kansa.sh</a> ·
+      <a href="https://github.com/kaimorales/kansa" target="_blank" rel="noopener noreferrer">code</a> ·
+      <a href="https://github.com/kaimorales/kansa/blob/main/docs/benchmark-data/audit.csv" target="_blank" rel="noopener noreferrer">per-PR counts</a> ·
+      <a href="https://github.com/kaimorales/kansa/blob/main/docs/benchmark-data/README.md" target="_blank" rel="noopener noreferrer">grading and costs</a> ·
+      <a href="../../">home</a>
+    </p>
+
+    <p class="footnote">The <a href="https://github.com/kaimorales/kansa/blob/main/docs/benchmark.md" target="_blank" rel="noopener noreferrer">v1 benchmark page</a> reports 119 comments and 110 credited findings (86.14% F1) after replaying the saved responses with a source-verification update at commit <code>7a9ec1e</code> and crediting one additional P2 match on vLLM #47035 after seeing its label. High-priority recall stayed at 25 of 31, and without that post-hoc match F1 is 85.77%.</p>
+  </main>
+</body>
+</html>

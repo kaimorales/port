@@ -1,6 +1,6 @@
 # Kai Morales
 
-Single-page static site hosted on GitHub Pages at [kmurakami.com](https://kmurakami.com). Pure HTML and CSS, zero JavaScript, zero build step.
+Static site hosted on GitHub Pages at [kmurakami.com](https://kmurakami.com). Pure HTML and CSS, zero JavaScript, zero build step.
 
 ## Preview locally
 
@@ -12,7 +12,8 @@ Open http://127.0.0.1:8765/.
 
 ## Files
 
-- `index.html`: the entire site
+- `index.html`: homepage
+- `writing/kansa/index.html`: Kansa engineering write-up
 - `styles.css`: minimal stylesheet
 - `banner.jpg`: header painting
 - `CNAME`: custom domain for GitHub Pages

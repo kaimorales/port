@@ -9,6 +9,10 @@ body {
   font: 16px/1.55 "Times New Roman", Times, serif;
 }
 
+body.article {
+  max-width: 620px;
+}
+
 img.banner {
   display: block;
   width: 100%;
@@ -22,6 +26,7 @@ h1 {
   margin: 0;
   font-size: 24px;
   font-weight: 400;
+  line-height: 1.25;
 }
 
 h2 {
@@ -31,7 +36,14 @@ h2 {
   color: #222;
 }
 
+body.article h2 {
+  margin: 28px 0 10px;
+  font-size: 18px;
+}
+
 p { margin: 0 0 12px; }
+
+body.article p { margin: 0 0 14px; }
 
 .sub {
   margin: 2px 0 10px;
@@ -42,6 +54,17 @@ p { margin: 0 0 12px; }
   margin: 0 0 24px;
   font-size: 14px;
   color: #777;
+}
+
+.back {
+  margin: 0 0 22px;
+  font-size: 14px;
+}
+
+.meta {
+  margin: 6px 0 22px;
+  font-size: 14px;
+  color: #666;
 }
 
 a { color: #0645ad; }
@@ -55,6 +78,82 @@ ul {
 li { margin-bottom: 7px; }
 
 .when { color: #666; }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  background: #f5f5f5;
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+pre {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: #f7f7f7;
+  border: 1px solid #e5e5e5;
+  overflow-x: auto;
+  line-height: 1.45;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  font-size: 13px;
+}
+
+.diff-del { color: #9a1b1b; }
+.diff-add { color: #166534; }
+
+.table-wrap {
+  margin: 16px 0 18px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+th, td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #e2e2e2;
+  text-align: left;
+  vertical-align: top;
+}
+
+th:first-child, td:first-child { padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; }
+
+th {
+  border-bottom: 1px solid #bbb;
+  font-weight: 700;
+  color: #222;
+}
+
+th.num, td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+tr.highlight td {
+  font-weight: 700;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #e2e2e2;
+  margin: 28px 0 16px;
+}
+
+.footnote {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.5;
+}
 
 @media (max-width: 480px) {
   body { margin: 28px auto 48px; }
