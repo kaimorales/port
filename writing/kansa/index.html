@@ -10,25 +10,12 @@
   <meta property="og:title" content="What improved my AI code reviewer, and what wasted tokens">
   <meta property="og:description" content="Testing Kansa against stock Codex, unconditional verification, and extra-high reasoning across 25 unseen pull requests from Validation Bench v0.1.">
   <meta property="og:url" content="https://kmurakami.com/writing/kansa/">
-  <meta property="og:image" content="https://kmurakami.com/space.png">
-  <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="../../styles.css?v=10">
-  <script defer src="../../transition.js"></script>
+  <meta property="og:image" content="https://kmurakami.com/banner.jpg">
+  <link rel="stylesheet" href="../../styles.css?v=11">
 </head>
 <body class="article">
   <main>
-    <header>
-      <button type="button" id="theme-toggle" hidden aria-label="Switch to light mode">
-        <svg class="sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.5"/>
-          <path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"/>
-        </svg>
-        <svg class="moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20.9 14.9A9.5 9.5 0 0 1 9.1 3.1a9.3 9.3 0 1 0 11.8 11.8Z"/>
-        </svg>
-      </button>
-      <p class="back"><a href="../../">&larr; Kai Murakami Morales</a></p>
-    </header>
+    <a class="back" href="../../index.html#writing">← Kai Murakami Morales</a>
 
     <h1>What improved my AI code reviewer, and what wasted tokens</h1>
     <p class="meta">Kai Murakami Morales · December 2026</p>
@@ -45,7 +32,7 @@
 
     <p>You can see that difference on a <a href="https://github.com/microsoft/vscode/blob/1a6b69ee5552a91d6fff9ac8e9ec1e56527afe43/src/vs/platform/agentHost/browser/agentHostConnectionsService.ts#L188" target="_blank" rel="noopener noreferrer">VS Code pull request</a> that touched 86 files. One line changed how the workbench turned a session resource into a backend session URI by reusing the existing URI and swapping its scheme.</p>
 
-    <pre><code><span class="diff-del">- backendSession: AgentSession.uri(backendProvider, rawSessionId),</span>
+    <pre tabindex="0" aria-label="Code diff"><code><span class="diff-del">- backendSession: AgentSession.uri(backendProvider, rawSessionId),</span>
 <span class="diff-add">+ backendSession: sessionResource.with({ scheme: backendProvider }),</span></code></pre>
 
     <p>When a user opens a peer chat inside a session, the editor encodes the chat selector in the URI fragment, so the resource looks like <code>agent-host-codex:/s#peer</code>. Swapping only the scheme turns that into <code>codex:/s#peer</code>, even though the host keys the session as <code>codex:/s</code>, so downstream subscribers lose track of the owning session.</p>
@@ -62,7 +49,7 @@
 
     <p>For the shipped default (Kansa), I took a narrower approach and called Sol only when Astra returned zero findings. I ran stock Codex and all three Kansa setups once per PR across 25 untouched pull requests from 11 repositories that excluded Home Assistant and every PR I had looked at during development.</p>
 
-    <div class="table-wrap">
+    <div class="table-wrap" role="region" aria-label="Code review benchmark results" tabindex="0">
       <table>
         <thead>
           <tr>
@@ -168,7 +155,7 @@
       <a href="https://github.com/kaimorales/kansa" target="_blank" rel="noopener noreferrer">code</a> ·
       <a href="https://github.com/kaimorales/kansa/blob/main/docs/benchmark-data/audit.csv" target="_blank" rel="noopener noreferrer">per-PR counts</a> ·
       <a href="https://github.com/kaimorales/kansa/blob/main/docs/benchmark-data/README.md" target="_blank" rel="noopener noreferrer">grading and costs</a> ·
-      <a href="../../">home</a>
+      <a href="../../index.html">home</a>
     </p>
 
     <p class="footnote">The <a href="https://github.com/kaimorales/kansa/blob/main/docs/benchmark.md" target="_blank" rel="noopener noreferrer">v1 benchmark page</a> reports 119 comments and 110 credited findings (86.14% F1) after replaying the saved responses with a source-verification update at commit <code>7a9ec1e</code> and crediting one additional P2 match on vLLM #47035 after seeing its label. High-priority recall stayed at 25 of 31, and without that post-hoc match F1 is 85.77%.</p>

@@ -1,25 +1,15 @@
 # Kai Murakami Morales
 
-Static portfolio hosted on GitHub Pages at [kmurakami.com](https://kmurakami.com). Open `index.html` directly, or serve this directory with any static file server. There is no build step.
+Static portfolio hosted on GitHub Pages at [kmurakami.com](https://kmurakami.com). Open `index.html` directly. Both pages work without JavaScript, a server, or a build step.
 
-## Navigation
+The homepage and [Kansa essay](writing/kansa/index.html) share `styles.css`. Section links such as `#writing` and `#projects` work directly. Inter and Geist Mono (for code) are served locally with their licenses in `fonts/`.
 
-Choose a section or use the arrow keys to move between sections. Escape returns to the index. Every section has a shareable fragment URL, such as `#projects`. The desktop layout keeps the artwork on the right. Small screens put it above the text.
-
-Dark mode is the default. The theme button inverts the palette and remembers your choice across pages when browser storage is available. A separate control pauses the artwork. Reduced motion starts the scene paused and skips transitions. Without JavaScript, the page shows all sections as a single document.
-
-## Rendering
-
-- `space.js` models the black hole, including projected accretion bands and an approximation of gravitational lensing.
-- `bodies.js` generates Saturn, the sun, and a cratered moon.
-- `cosmos.js` adds the galaxy, comet, and pulsar. It samples each scene on a grid, converts brightness to printable ASCII, and draws the characters from a local glyph atlas. When a section changes, it pairs characters by angle and radius and moves them into their new positions.
-- `transition.js` manages navigation, focus, history, and playback. `theme.js` restores the saved palette before first paint.
-- `space.png` is a static social preview. The live scenes are generated in the browser. Inter and Geist Mono are served from `fonts/` with their licenses.
+The banner is a detail of Claude Monet’s [*Flowered Riverbank, Argenteuil*](https://www.polamuseum.or.jp/en/collection/006-0467/) (1877), in the Pola Museum of Art collection. The [public domain reproduction](https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Flowered_Riverbank,_Argenteuil.jpg) was resized and cropped for the web.
 
 ## Verify
 
 ```sh
-python3 -B -m unittest discover -s tests -p 'test_*.py' -v
+python3 -B -m unittest discover -s tests -v
 ```
 
-Check the homepage and Kansa article at desktop and mobile widths. Navigate during an unfinished transition, reload a section link, exercise Back and Forward, invert the palette, and check reduced motion.
+Check the painting crop, experience dates, and essay links at desktop and phone widths. On narrow screens the benchmark table and code diff scroll horizontally within the article.

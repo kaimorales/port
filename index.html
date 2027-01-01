@@ -4,82 +4,95 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kai Murakami Morales</title>
-  <meta name="description" content="Kai Murakami Morales — i’m interested in ai engineering, evals, and oss.">
+  <meta name="description" content="Kai Murakami Morales — AI engineering, evals, and open source.">
   <link rel="canonical" href="https://kmurakami.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kai Murakami Morales">
-  <meta property="og:description" content="i’m interested in ai engineering, evals, and oss">
+  <meta property="og:description" content="AI engineering, evals, and open source">
   <meta property="og:url" content="https://kmurakami.com/">
-  <meta property="og:image" content="https://kmurakami.com/space.png">
-  <script src="theme.js"></script>
-  <link rel="stylesheet" href="styles.css?v=10">
-  <script defer src="space.js"></script>
-  <script defer src="bodies.js"></script>
-  <script defer src="cosmos.js"></script>
-  <script defer src="transition.js"></script>
+  <meta property="og:image" content="https://kmurakami.com/banner.jpg">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
-<body class="portfolio">
-  <canvas id="cosmos" aria-hidden="true"></canvas>
-  <main>
-    <header id="home">
-      <h1 tabindex="-1">Kai Murakami Morales</h1>
-      <p class="sub">AI engineering, evals, and open source.</p>
-      <nav class="index" aria-label="Sections">
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#writing">Writing</a>
-        <a href="#research">Research</a>
-        <a href="#awards">Awards</a>
-        <a href="#about">About</a>
+<body>
+  <main id="home">
+    <header>
+      <img src="banner.jpg" width="1680" height="960"
+           alt="Claude Monet’s Flowered Riverbank, Argenteuil. Sunlight on the Seine beyond white flowers and a small boat.">
+      <h1>Kai Murakami Morales</h1>
+      <p>I co-founded <a href="https://harlen.ai" target="_blank" rel="noopener noreferrer">Harlen</a> and study economics at the University of Pittsburgh. <span>I’m interested in AI engineering, evals, and open source.</span></p>
+      <nav aria-label="Contact">
+        <a href="https://github.com/kaimorales" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/kaimorales" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://x.com/kmurakmi" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="mailto:kaimorales75@gmail.com">Email</a>
       </nav>
     </header>
 
-    <nav class="paging" aria-label="Section navigation" hidden>
-      <a class="return" href="#home">Index</a>
-      <a class="next" href="#projects">Projects</a>
-    </nav>
+    <section id="writing" aria-labelledby="writing-title">
+      <h2 id="writing-title">Writing</h2>
+      <div class="essay">
+        <a href="writing/kansa/index.html">What improved my AI code reviewer, and what wasted tokens</a>
+        <p>My code reviewer caught two serious bugs. Why didn’t it report them?</p>
+        <time class="when" datetime="2026-12">Dec 2026</time>
+      </div>
+    </section>
+
     <section id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title" tabindex="-1">Experience</h2>
+      <h2 id="experience-title">Experience</h2>
       <ul class="experience">
-        <li><a href="https://harlen.ai" target="_blank" rel="noopener noreferrer">Harlen</a><span>Co-Founder</span><span class="when">feb 2026–present</span></li>
-        <li><a href="https://www.tesla.com" target="_blank" rel="noopener noreferrer">Tesla</a><span>AI Engineer Intern</span><span class="when">sep–dec 2026</span></li>
-        <li><a href="https://www.ppg.com" target="_blank" rel="noopener noreferrer">PPG</a><span>AI Engineer Intern</span><span class="when">may–aug 2026</span></li>
-        <li><a href="https://www.upmc.com" target="_blank" rel="noopener noreferrer">UPMC</a><span>Data Science Intern</span><span class="when">may–aug 2026</span></li>
-        <li><a href="https://pittsburghpanthers.com/sports/football" target="_blank" rel="noopener noreferrer">Pitt Athletics</a><span>Data Science Intern</span><span class="when">jan–apr 2026</span></li>
-        <li><a href="https://mybrandi.ai" target="_blank" rel="noopener noreferrer">Brandi AI</a><span>Data Science Intern</span><span class="when">dec 2025–mar 2026</span></li>
-        <li><a href="https://www.sci.pitt.edu" target="_blank" rel="noopener noreferrer">Pitt SCI</a><span>Research Software Engineer</span><span class="when">oct–dec 2025</span></li>
-        <li><a href="https://www.pittnews.com" target="_blank" rel="noopener noreferrer">The Pitt News</a><span>Data Analytics Intern</span><span class="when">sep–dec 2025</span></li>
+        <li><a href="https://harlen.ai" target="_blank" rel="noopener noreferrer">Harlen</a><span>Co-founder</span><span class="when">Feb 2026–present</span></li>
+        <li><a href="https://www.tesla.com" target="_blank" rel="noopener noreferrer">Tesla</a><span>AI Engineer Intern</span><span class="when">Sep–Dec 2026</span></li>
+        <li><a href="https://www.ppg.com" target="_blank" rel="noopener noreferrer">PPG</a><span>AI Engineer Intern</span><span class="when">May–Aug 2026</span></li>
+        <li><a href="https://www.upmc.com" target="_blank" rel="noopener noreferrer">UPMC</a><span>Data Science Intern</span><span class="when">May–Aug 2026</span></li>
+        <li><a href="https://pittsburghpanthers.com/sports/football" target="_blank" rel="noopener noreferrer">Pitt Athletics</a><span>Data Science Intern</span><span class="when">Jan–Apr 2026</span></li>
+        <li><a href="https://mybrandi.ai" target="_blank" rel="noopener noreferrer">Brandi AI</a><span>Data Science Intern</span><span class="when">Dec 2025–Mar 2026</span></li>
+        <li><a href="https://www.sci.pitt.edu" target="_blank" rel="noopener noreferrer">Pitt SCI</a><span>Research Software Engineer</span><span class="when">Oct–Dec 2025</span></li>
+        <li><a href="https://www.pittnews.com" target="_blank" rel="noopener noreferrer">The Pitt News</a><span>Data Analytics Intern</span><span class="when">Sep–Dec 2025</span></li>
       </ul>
     </section>
 
     <section id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title" tabindex="-1">Projects</h2>
+      <h2 id="projects-title">Projects</h2>
       <ul>
-        <li><a href="https://kansa.sh" target="_blank" rel="noopener noreferrer">Kansa</a><p>Open-source AI code reviewer in Rust that runs through your existing AI CLI (86.14% F1 on 25 Validation Bench PRs at ~$1.05 est. API cost; <a href="https://github.com/kaimorales/kansa" target="_blank" rel="noopener noreferrer">code</a>, <a href="writing/kansa/">write-up</a>).</p></li>
-        <li><a href="https://github.com/kaimorales/cadent" target="_blank" rel="noopener noreferrer">Cadent</a><p>Local macOS dictation in Rust, C++/Metal, and CoreML (~64 ms key-up, 2.9× fewer ASR errors, up to 24× faster local LLM rewrite).</p></li>
-        <li><a href="https://kaimorales.github.io/v02/" target="_blank" rel="noopener noreferrer">VO2</a><p>n-of-1 wearable data analysis with changepoint detection, FDR-corrected correlations, and citation-backed RAG (1st, TartanHacks 2026).</p></li>
-        <li><a href="https://github.com/nguyenvdan/Colyni" target="_blank" rel="noopener noreferrer">Colyni</a><p>Distributed LLM inference pooling a room of MacBooks on a fork of exo (HooHacks 2026).</p></li>
-        <li><a href="https://cfbrank.org" target="_blank" rel="noopener noreferrer">cfbrank.org</a><p>Results-based college football Top 25 ranking algorithm.</p></li>
-      </ul>
-    </section>
-
-    <section id="writing" aria-labelledby="writing-title">
-      <h2 id="writing-title" tabindex="-1">Writing</h2>
-      <ul>
-        <li><a href="writing/kansa/">What improved my AI code reviewer, and what wasted tokens</a> <span class="when">(dec 2026)</span><p>Testing Kansa against stock Codex, unconditional verification, and extra-high reasoning across 25 unseen pull requests.</p></li>
+        <li>
+          <a href="https://kansa.sh" target="_blank" rel="noopener noreferrer">Kansa</a>
+          <p>An open-source Rust code reviewer that uses your AI CLI. It scored 86.14% F1 on 25 Validation Bench PRs at about $1.05 per review. <a href="https://github.com/kaimorales/kansa" target="_blank" rel="noopener noreferrer">Code</a>&nbsp;·&nbsp;<a href="writing/kansa/index.html">Write‑up</a></p>
+        </li>
+        <li>
+          <a href="https://github.com/kaimorales/cadent" target="_blank" rel="noopener noreferrer">Cadent</a>
+          <p>Local Mac dictation in Rust, C++/Metal, and Core ML. About 64 ms of key-up latency, 2.9× fewer transcription errors, and up to 24× faster local LLM rewrites.</p>
+        </li>
+        <li>
+          <a href="https://kaimorales.github.io/v02/" target="_blank" rel="noopener noreferrer">VO2</a>
+          <p>Finds patterns in one person’s wearable data using changepoint detection, FDR-corrected correlations, and citation-backed RAG. Won Best AI for Decision Support at TartanHacks 2026.</p>
+        </li>
+        <li>
+          <a href="https://github.com/nguyenvdan/Colyni" target="_blank" rel="noopener noreferrer">Colyni</a>
+          <p>Runs a single language model across a roomful of MacBooks. Built on a fork of exo at HooHacks 2026.</p>
+        </li>
+        <li>
+          <a href="https://cfbrank.org" target="_blank" rel="noopener noreferrer">cfbrank.org</a>
+          <p>Ranks the top 25 college football teams using game results.</p>
+        </li>
       </ul>
     </section>
 
     <section id="research" aria-labelledby="research-title">
-      <h2 id="research-title" tabindex="-1">Research</h2>
+      <h2 id="research-title">Research</h2>
       <ul>
-        <li><a href="https://github.com/kaimorales/cadent#how-cadent-improves-these-models" target="_blank" rel="noopener noreferrer">Apple Silicon local inference profiling</a><p>ggml-metal dispatch cliff (B=16→17), ANE vs. GPU contention, and a runtime CoreML FastConformer cache fix cutting LibriSpeech WER by 2.9×.</p></li>
-        <li><a href="https://www.moshi.pitt.edu/projects" target="_blank" rel="noopener noreferrer">Oncology symptom causal modeling (ROSA)</a><p>Per-participant GFCI causal discovery and SEM relating daily wearable activity to fatigue in metastatic cancer patients (UPMC / MoSHI Lab; code &amp; data are private).</p></li>
+        <li>
+          <a href="https://github.com/kaimorales/cadent#how-cadent-improves-these-models" target="_blank" rel="noopener noreferrer">Apple Silicon local inference profiling</a>
+          <p>I profiled a ggml-metal slowdown at batch size 17 and contention between the Neural Engine and GPU. Fixing the Core ML FastConformer cache cut the LibriSpeech word error rate by a factor of 2.9.</p>
+        </li>
+        <li>
+          <a href="https://www.moshi.pitt.edu/projects" target="_blank" rel="noopener noreferrer">Oncology symptom causal modeling (ROSA)</a>
+          <p>At UPMC and the MoSHI Lab, I studied how daily activity relates to fatigue in people with metastatic cancer. I used GFCI and structural equation modeling on each person’s wearable data. The code and data are private.</p>
+        </li>
       </ul>
     </section>
 
     <section id="awards" aria-labelledby="awards-title">
-      <h2 id="awards-title" tabindex="-1">Awards</h2>
+      <h2 id="awards-title">Awards</h2>
       <ul>
         <li>TartanHacks 2026 (CMU) — 1st place, Best AI for Decision Support</li>
         <li>Pitt Big Idea Competition (2026) — $5K winner</li>
@@ -88,39 +101,14 @@
     </section>
 
     <section id="about" aria-labelledby="about-title">
-      <h2 id="about-title" tabindex="-1">About</h2>
-      <div>
-        <p>I study economics at the University of Pittsburgh. I grew up in Northern Virginia and spent six years in Tokyo (ASIJ), where I got into motorsports and photography.</p>
-        <p>Outside of work I play soccer, watch college football, and build software projects in my free time.</p>
-      </div>
+      <h2 id="about-title">About</h2>
+      <p>I grew up in Northern Virginia and spent six years in Tokyo (ASIJ), where I got into motorsports and photography.</p>
+      <p>I play soccer and follow college football. Two books I love are <cite>Stoner</cite> by John Williams and <cite>East of Eden</cite> by John Steinbeck.</p>
     </section>
+
+    <footer>
+      Claude Monet, <a href="https://www.polamuseum.or.jp/en/collection/006-0467/" target="_blank" rel="noopener noreferrer">Flowered Riverbank, Argenteuil</a>, 1877
+    </footer>
   </main>
-  <footer>
-    <nav class="links" aria-label="Contact">
-      <a href="https://github.com/kaimorales" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/kaimorales" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://x.com/kmurakmi" target="_blank" rel="noopener noreferrer">X</a>
-      <a href="mailto:kaimorales75@gmail.com">Email</a>
-    </nav>
-    <div class="controls">
-      <button type="button" id="motion" hidden aria-label="Pause animation">
-        <svg class="pause" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M8 5v14M16 5v14"/>
-        </svg>
-        <svg class="play" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 4l13 8-13 8Z"/>
-        </svg>
-      </button>
-      <button type="button" id="theme-toggle" hidden aria-label="Switch to light mode">
-        <svg class="sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.5"/>
-          <path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"/>
-        </svg>
-        <svg class="moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20.9 14.9A9.5 9.5 0 0 1 9.1 3.1a9.3 9.3 0 1 0 11.8 11.8Z"/>
-        </svg>
-      </button>
-    </div>
-  </footer>
 </body>
 </html>

@@ -1,4 +1,4 @@
-"""Check static content, theme controls, links, assets, and metadata."""
+"""Check static content, links, assets, and metadata."""
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -16,7 +16,7 @@ class Page(HTMLParser):
         self.images, self.blank_links = [], []
         self.charset = None
         self.main_count = 0
-        self.scripts, self.buttons = [], {}
+        self.scripts = []
         self.sections = {}
         self.lang = None
         self._tag = None
@@ -49,8 +49,6 @@ class Page(HTMLParser):
             self.main_count += 1
         elif tag == 'script':
             self.scripts.append(attrs)
-        elif tag == 'button':
-            self.buttons[attrs.get('id')] = attrs
         elif tag == 'section' and attrs.get('id'):
             self.sections[attrs['id']] = attrs
 
@@ -77,49 +75,24 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(home.lang, 'en')
         self.assertEqual(home.main_count, 1)
         self.assertEqual(home.h1s, ['Kai Murakami Morales'])
-        self.assertEqual(home.h2s, ['Experience', 'Projects', 'Writing', 'Research', 'Awards', 'About'])
+        self.assertEqual(home.h2s, ['Writing', 'Experience', 'Projects', 'Research', 'Awards', 'About'])
         for heading in home.h2s:
             section_id = heading.lower()
             with self.subTest(section=section_id):
-                self.assertIn(f'#{section_id}', home.refs)
                 self.assertIn(section_id, home.sections)
-                self.assertNotIn('hidden', home.sections[section_id], 'Panels must be readable without JS')
+                self.assertNotIn('hidden', home.sections[section_id])
                 self.assertIn(home.sections[section_id].get('aria-labelledby'), home.ids)
         self.assertIn('https://kansa.sh', home.refs)
-        self.assertIn('writing/kansa/', home.refs)
+        self.assertIn('writing/kansa/index.html', home.refs)
+        self.assertFalse(home.scripts)
+        self.assertEqual([img.get('src') for img in home.images], ['banner.jpg'])
 
         article = Page(ROOT / 'writing/kansa/index.html')
         self.assertEqual(article.lang, 'en')
         self.assertEqual(article.main_count, 1)
         self.assertEqual(article.h1s, ['What improved my AI code reviewer, and what wasted tokens'])
-        self.assertIn('../../', article.refs)
-
-    def test_theme_controls_and_local_scripts(self):
-        expected_scripts = {
-            'index.html': ['theme.js', 'space.js', 'bodies.js', 'cosmos.js', 'transition.js'],
-            'writing/kansa/index.html': ['theme.js', 'transition.js'],
-        }
-        for rel_path, expected in expected_scripts.items():
-            with self.subTest(page=rel_path):
-                page = Page(ROOT / rel_path)
-                controls = ['theme-toggle', 'motion'] if rel_path == 'index.html' else ['theme-toggle']
-                for control in controls:
-                    self.assertIn(control, page.buttons)
-                    toggle = page.buttons[control]
-                    self.assertTrue((toggle.get('aria-label') or '').strip())
-                    self.assertIn('hidden', toggle, 'Hide the toggle until JavaScript is ready')
-
-                # Read the saved theme before painting, then load deferred scripts in order.
-                paths = []
-                for script in page.scripts:
-                    src = urlsplit(script.get('src', ''))
-                    self.assertFalse(src.scheme or src.netloc, f'Expected local script: {src.geturl()}')
-                    self.assertNotIn('async', script)
-                    paths.append(Path(src.path).name)
-                self.assertEqual(paths, expected)
-                self.assertNotIn('defer', page.scripts[0])
-                for script in page.scripts[1:]:
-                    self.assertIn('defer', script)
+        self.assertIn('../../index.html#writing', article.refs)
+        self.assertFalse(article.scripts)
 
     def test_local_fonts(self):
         css = (ROOT / 'styles.css').read_text()
@@ -179,11 +152,11 @@ class SiteTests(unittest.TestCase):
                 self.assertIn('og:description', page.meta_props)
                 self.assertEqual(page.meta_props.get('og:url'), expected_url)
                 og_image = page.meta_props.get('og:image', '')
-                self.assertEqual(og_image, f'{origin}space.png')
+                self.assertEqual(og_image, f'{origin}banner.jpg')
                 image_path = ROOT / unquote(urlsplit(og_image).path).lstrip('/')
                 self.assertTrue(image_path.is_file(), f'Missing og:image asset: {image_path}')
                 with image_path.open('rb') as image:
-                    self.assertEqual(image.read(8), b'\x89PNG\r\n\x1a\n')
+                    self.assertEqual(image.read(3), b'\xff\xd8\xff')
 
 
 if __name__ == '__main__':
