@@ -228,6 +228,13 @@ details .experience { margin-top: 0.75rem; }
   .essay time { display: block; margin-top: 0.25rem; }
 }
 
+/* About */
+.about figure { margin: 0 0 1.5rem; }
+.about p { line-height: 1.65; }
+.about nav { margin-top: 2rem; font-size: 0.875rem; }
+.about nav a { color: var(--muted); }
+.photographs a[id], .shelf li[id] { scroll-margin-top: 2rem; }
+
 /* Books */
 .books-heading {
   display: flex;

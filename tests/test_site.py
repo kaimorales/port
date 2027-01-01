@@ -94,7 +94,7 @@ class SiteTests(unittest.TestCase):
             'books/index.html': 'Books',
             'projects/index.html': 'Projects',
             'work/index.html': 'Work',
-            'photography/index.html': 'In motion',
+            'photography/index.html': 'Photos',
             'writing/kansa/index.html': 'What improved my AI code reviewer, and what wasted tokens',
         }
         self.assertEqual({f.relative_to(ROOT).as_posix() for f in ROOT.rglob('*.html')}, set(pages))
@@ -180,7 +180,7 @@ class SiteTests(unittest.TestCase):
     def test_photography_gallery(self):
         self.assertIn('photography/index.html', Page(ROOT / 'index.html').refs)
         gallery = Page(ROOT / 'photography/index.html')
-        self.assertEqual(gallery.h1s, ['In motion'])
+        self.assertEqual(gallery.h1s, ['Photos'])
         self.assertFalse(gallery.scripts)
         self.assertIn('../index.html', gallery.refs)
         images = {img['src'] for img in gallery.images}
@@ -238,7 +238,7 @@ class SiteTests(unittest.TestCase):
             ('books/index.html', f'{origin}books/', 'website', 'Books — Kai Murakami Morales'),
             ('projects/index.html', f'{origin}projects/', 'website', 'Projects — Kai Murakami Morales'),
             ('work/index.html', f'{origin}work/', 'website', 'Work — Kai Murakami Morales'),
-            ('photography/index.html', f'{origin}photography/', 'website', 'In motion — Photographs by Kai Murakami Morales'),
+            ('photography/index.html', f'{origin}photography/', 'website', 'Photos — Kai Murakami Morales'),
             ('writing/kansa/index.html', f'{origin}writing/kansa/', 'article', 'What improved my AI code reviewer, and what wasted tokens'),
         ]
         for rel_path, expected_url, expected_type, expected_title in expectations:
