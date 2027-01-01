@@ -4,7 +4,7 @@ Static portfolio hosted on GitHub Pages at [kmurakami.com](https://kmurakami.com
 
 The homepage links to [photography](photography/index.html), the [Kansa essay](writing/kansa/index.html), [work](work/index.html), [about](about/index.html), and email. The pages share `styles.css`. The fonts in `fonts/` are served locally with their licenses.
 
-The homepage uses Camille Pissarro’s landscape in `banner.jpg`. All seven photographs in *In motion* are by Kai Murakami Morales.
+The homepage uses Kai Murakami Morales’s photograph `photography/spray.jpg`, the first of his seven photographs in *In motion*. About features Camille Pissarro’s landscape in `banner.jpg`.
 
 Only the homepage loads `home.js`. It displays Pittsburgh time using the America/New_York time zone and redirects old section links to Work or About. Without JavaScript, the city and all navigation links remain visible.
 

@@ -103,9 +103,14 @@ class SiteTests(unittest.TestCase):
         for page in ('photography', 'writing/kansa', 'work', 'about'):
             self.assertIn(f'{page}/index.html', home.refs)
         self.assertIn('mailto:kaimorales75@gmail.com', home.refs)
-        self.assertEqual([img.get('src') for img in home.images], ['banner.jpg'])
-        self.assertIn('Camille Pissarro', home.images[0]['alt'])
-        self.assertEqual((home.images[0]['width'], home.images[0]['height']), ('1600', '604'))
+        self.assertEqual([img.get('src') for img in home.images], ['photography/spray.jpg'])
+        self.assertEqual((home.images[0]['width'], home.images[0]['height']), ('1600', '666'))
+
+    def test_about_painting(self):
+        about = Page(ROOT / 'about/index.html')
+        self.assertEqual([img.get('src') for img in about.images], ['../banner.jpg'])
+        self.assertEqual((about.images[0]['width'], about.images[0]['height']), ('1600', '604'))
+        self.assertIn('<figcaption>Camille Pissarro</figcaption>', (ROOT / 'about/index.html').read_text())
 
     def test_work_sections(self):
         work = Page(ROOT / 'work/index.html')
@@ -203,7 +208,10 @@ class SiteTests(unittest.TestCase):
                 self.assertIn('og:description', page.meta_props)
                 self.assertEqual(page.meta_props.get('og:url'), expected_url)
                 og_image = page.meta_props.get('og:image', '')
-                expected_image = 'photography/reflections.jpg' if rel_path == 'photography/index.html' else 'banner.jpg'
+                expected_image = {
+                    'index.html': 'photography/spray.jpg',
+                    'photography/index.html': 'photography/reflections.jpg',
+                }.get(rel_path, 'banner.jpg')
                 self.assertEqual(og_image, origin + expected_image)
                 image_path = ROOT / unquote(urlsplit(og_image).path).lstrip('/')
                 self.assertTrue(image_path.is_file(), f'Missing og:image asset: {image_path}')
