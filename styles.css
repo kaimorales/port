@@ -229,10 +229,15 @@ details .experience { margin-top: 0.75rem; }
 }
 
 /* About */
-.about figure { margin: 0 0 1.5rem; }
+.about .portrait {
+  float: right;
+  width: clamp(5rem, 23%, 8rem);
+  margin: 0.25rem 0 1rem clamp(1rem, 5vw, 2rem);
+}
 .about p { line-height: 1.65; }
-.about nav { margin-top: 2rem; font-size: 0.875rem; }
-.about nav a { color: var(--muted); }
+.about address { margin-top: 1.5rem; font-style: normal; }
+.about figure { margin-top: 2.5rem; }
+
 .photographs a[id], .shelf li[id] { scroll-margin-top: 2rem; }
 
 /* Books */

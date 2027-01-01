@@ -129,10 +129,13 @@ class SiteTests(unittest.TestCase):
         self.assertEqual([img.get('src') for img in home.images], ['photography/spray.jpg'])
         self.assertEqual((home.images[0]['width'], home.images[0]['height']), ('1600', '666'))
 
-    def test_about_painting(self):
+    def test_about(self):
         about = Page(ROOT / 'about/index.html')
-        self.assertEqual([img.get('src') for img in about.images], ['../banner.jpg'])
-        self.assertEqual((about.images[0]['width'], about.images[0]['height']), ('1600', '604'))
+        self.assertEqual(
+            [(img['src'], img['width'], img['height']) for img in about.images],
+            [('kai.jpg', '400', '400'), ('../banner.jpg', '1600', '604')],
+        )
+        self.assertIn('mailto:kaimorales75@gmail.com', about.refs)
         self.assertIn('<figcaption>Camille Pissarro</figcaption>', (ROOT / 'about/index.html').read_text())
 
     def test_work_sections(self):

@@ -6,7 +6,7 @@ The homepage links to [photos](photography/index.html), [blog](blog/index.html),
 
 ## Data and assets
 
-- The homepage uses Kai Murakami Morales’s photograph `photography/spray.jpg`, the first of his seven photographs in *Photos*. About features Camille Pissarro’s landscape in `banner.jpg`.
+- The homepage uses Kai Murakami Morales’s photograph `photography/spray.jpg`, the first of his seven photographs in *Photos*. About pairs Kai’s portrait in `about/kai.jpg` with Camille Pissarro’s landscape in `banner.jpg`.
 - [Books](books/index.html) is a static snapshot of [Kai’s Goodreads shelf](https://www.goodreads.com/user/show/176253177-kai). Add new reads in descending finish order, keep undated books last, mark favorites with `data-favorite`, and update the two counts. The local jacket thumbnails come from New York Review Books, Penguin Random House, Amazon and Apple Books.
 - GitHub, LinkedIn and X marks come from [Simple Icons v12](https://github.com/simple-icons/simple-icons/tree/12.4.0).
 - `home.js` shows Eastern time (EST or EDT) using America/New_York and redirects old section bookmarks on the homepage and Work.
