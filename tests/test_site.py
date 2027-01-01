@@ -18,6 +18,8 @@ class Page(HTMLParser):
         self.main_count = 0
         self.scripts = []
         self.sections = {}
+        self.disclosures = []
+        self._in_details = False
         self.lang = None
         self._tag = None
         self.feed(file.read_text())
@@ -30,6 +32,11 @@ class Page(HTMLParser):
                 self.refs.append(attrs[key])
         if attrs.get('id'):
             self.ids.add(attrs['id'])
+        if tag == 'details':
+            self._in_details = True
+            self.disclosures.append((attrs, []))
+        elif self._in_details and tag == 'a':
+            self.disclosures[-1][1].append(attrs['href'])
         if tag == 'html':
             self.lang = attrs.get('lang')
         elif tag == 'meta':
@@ -53,6 +60,8 @@ class Page(HTMLParser):
             self.sections[attrs['id']] = attrs
 
     def handle_endtag(self, tag):
+        if tag == 'details':
+            self._in_details = False
         if tag == self._tag:
             self._tag = None
 
@@ -69,13 +78,13 @@ class Page(HTMLParser):
 class SiteTests(unittest.TestCase):
     def test_static_pages_with_expected_sections(self):
         html_files = sorted(f.relative_to(ROOT).as_posix() for f in ROOT.rglob('*.html'))
-        self.assertEqual(html_files, ['index.html', 'writing/kansa/index.html'])
+        self.assertEqual(html_files, ['index.html', 'photography/index.html', 'writing/kansa/index.html'])
 
         home = Page(ROOT / 'index.html')
         self.assertEqual(home.lang, 'en')
         self.assertEqual(home.main_count, 1)
         self.assertEqual(home.h1s, ['Kai Murakami Morales'])
-        self.assertEqual(home.h2s, ['Writing', 'Projects', 'Experience', 'Research', 'Awards', 'About'])
+        self.assertEqual(home.h2s, ['Writing', 'Projects', 'Research', 'Experience', 'About'])
         for heading in home.h2s:
             section_id = heading.lower()
             with self.subTest(section=section_id):
@@ -95,6 +104,29 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(article.h1s, ['What improved my AI code reviewer, and what wasted tokens'])
         self.assertIn('../../index.html#writing', article.refs)
         self.assertFalse(article.scripts)
+
+    def test_earlier_roles_start_collapsed(self):
+        home = Page(ROOT / 'index.html')
+        self.assertEqual(len(home.disclosures), 1)
+        attrs, earlier = home.disclosures[0]
+        self.assertNotIn('open', attrs)
+        self.assertEqual(len(earlier), 4)
+        self.assertIn('https://www.pittnews.com', earlier)
+        for link in ('https://harlen.ai', 'https://www.tesla.com',
+                     'https://www.ppg.com', 'https://www.upmc.com'):
+            self.assertIn(link, home.refs)
+            self.assertNotIn(link, earlier)
+
+    def test_photography_gallery(self):
+        self.assertIn('photography/index.html', Page(ROOT / 'index.html').refs)
+        gallery = Page(ROOT / 'photography/index.html')
+        self.assertEqual(gallery.h1s, ['In motion'])
+        self.assertFalse(gallery.scripts)
+        self.assertIn('../index.html', gallery.refs)
+        images = {img['src'] for img in gallery.images}
+        self.assertEqual(len(images), 6)
+        for src in images:
+            self.assertEqual(gallery.refs.count(src), 2, 'Each photo should link to the full image')
 
     def test_local_fonts(self):
         css = (ROOT / 'styles.css').read_text()
@@ -140,6 +172,7 @@ class SiteTests(unittest.TestCase):
         origin = f'https://{domain}/'
         expectations = [
             ('index.html', origin, 'website', 'Kai Murakami Morales'),
+            ('photography/index.html', f'{origin}photography/', 'website', 'In motion — Photographs by Kai Murakami Morales'),
             ('writing/kansa/index.html', f'{origin}writing/kansa/', 'article', 'What improved my AI code reviewer, and what wasted tokens'),
         ]
         for rel_path, expected_url, expected_type, expected_title in expectations:
@@ -154,7 +187,8 @@ class SiteTests(unittest.TestCase):
                 self.assertIn('og:description', page.meta_props)
                 self.assertEqual(page.meta_props.get('og:url'), expected_url)
                 og_image = page.meta_props.get('og:image', '')
-                self.assertEqual(og_image, f'{origin}banner.jpg')
+                expected_image = 'photography/reflections.jpg' if rel_path == 'photography/index.html' else 'banner.jpg'
+                self.assertEqual(og_image, origin + expected_image)
                 image_path = ROOT / unquote(urlsplit(og_image).path).lstrip('/')
                 self.assertTrue(image_path.is_file(), f'Missing og:image asset: {image_path}')
                 with image_path.open('rb') as image:

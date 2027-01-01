@@ -43,22 +43,10 @@ h1 {
   margin-bottom: 0.75rem;
 }
 
-section h2 {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  font: 400 0.75rem/1.4 "Geist Mono", monospace;
-  text-transform: uppercase;
-  color: var(--muted);
-  letter-spacing: 0.07em;
+h2 {
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
   margin-bottom: 1rem;
-}
-
-section h2::after {
-  content: "";
-  height: 1px;
-  flex: 1;
-  background: var(--line);
 }
 
 a {
@@ -68,16 +56,13 @@ a {
   text-underline-offset: 0.21em;
 }
 
-.experience a { text-decoration: none; }
-a:hover { text-decoration: underline; text-decoration-color: currentColor; }
+a:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid; outline-offset: 3px; }
 
 img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1600 / 604;
-  object-fit: cover;
 }
 
 figure { margin-bottom: 1.5rem; }
@@ -137,7 +122,19 @@ li p, .essay p { margin-top: 0.25rem; }
   grid-template-columns: 6.75rem 1fr auto;
 }
 
-.experience li + li, #awards li + li { margin-top: 0.625rem; }
+.experience li + li { margin-top: 0.625rem; }
+
+details { margin-top: 0.75rem; }
+summary {
+  width: fit-content;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--muted);
+  padding-block: 0.25rem;
+}
+
+summary:hover { color: var(--ink); }
+details .experience { margin-top: 0.75rem; }
 
 .when {
   font-size: 0.8125rem;
@@ -147,7 +144,7 @@ li p, .essay p { margin-top: 0.25rem; }
 }
 
 @media (max-width: 37rem) {
-  img { aspect-ratio: 2.25; }
+  figure img { aspect-ratio: 2.25; object-fit: cover; }
   #projects li { display: block; }
   #projects p { margin-top: 0.125rem; }
   h1 { font-size: 1.5rem; }
@@ -158,6 +155,26 @@ li p, .essay p { margin-top: 0.25rem; }
   .essay, .essay a { display: block; }
   .essay a, .essay p { text-wrap: balance; }
   .essay time { display: block; margin-top: 0.25rem; }
+}
+
+/* Photographs */
+.photography main { max-width: 46rem; }
+.photography h1 { margin: 2.5rem 0 1.5rem; }
+
+.photographs {
+  display: grid;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-bottom: 2rem;
+}
+
+.pair {
+  display: grid;
+  gap: inherit;
+}
+
+@media (min-width: 36rem) {
+  /* Match the height of the two portraits without cropping either frame. */
+  .pair { grid-template-columns: 1376fr 1452fr; }
 }
 
 /* Essay */

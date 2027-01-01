@@ -11,7 +11,7 @@
   <meta property="og:description" content="Open-source software, writing, and research.">
   <meta property="og:url" content="https://kmurakami.com/">
   <meta property="og:image" content="https://kmurakami.com/banner.jpg">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
   <main id="home">
@@ -23,7 +23,7 @@
       </figure>
       <h1>Kai Murakami Morales</h1>
       <p>I co-founded <a href="https://harlen.ai" target="_blank" rel="noopener noreferrer">Harlen</a> and study economics at the University of Pittsburgh.</p>
-      <p>I grew up in Northern Virginia and spent six years in Tokyo. That’s where I got into photography and motorsports.</p>
+      <p>I grew up in Northern Virginia and spent six years in Tokyo. That’s where I got into <a href="photography/index.html">photography</a> and motorsports.</p>
       <nav aria-label="Contact">
         <a href="https://github.com/kaimorales" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/kaimorales" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -67,26 +67,12 @@
       </ul>
     </section>
 
-    <section id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title">Experience</h2>
-      <ul class="experience">
-        <li><a href="https://harlen.ai" target="_blank" rel="noopener noreferrer">Harlen</a><span>Co-founder</span><span class="when">Feb 2026–present</span></li>
-        <li><a href="https://www.tesla.com" target="_blank" rel="noopener noreferrer">Tesla</a><span>AI Engineer Intern</span><span class="when">Sep–Dec 2026</span></li>
-        <li><a href="https://www.ppg.com" target="_blank" rel="noopener noreferrer">PPG</a><span>AI Engineer Intern</span><span class="when">May–Aug 2026</span></li>
-        <li><a href="https://www.upmc.com" target="_blank" rel="noopener noreferrer">UPMC</a><span>Data Science Intern</span><span class="when">May–Aug 2026</span></li>
-        <li><a href="https://pittsburghpanthers.com/sports/football" target="_blank" rel="noopener noreferrer">Pitt Athletics</a><span>Data Science Intern</span><span class="when">Jan–Apr 2026</span></li>
-        <li><a href="https://mybrandi.ai" target="_blank" rel="noopener noreferrer">Brandi AI</a><span>Data Science Intern</span><span class="when">Dec 2025–Mar 2026</span></li>
-        <li><a href="https://www.sci.pitt.edu" target="_blank" rel="noopener noreferrer">Pitt SCI</a><span>Research Software Engineer</span><span class="when">Oct–Dec 2025</span></li>
-        <li><a href="https://www.pittnews.com" target="_blank" rel="noopener noreferrer">The Pitt News</a><span>Data Analytics Intern</span><span class="when">Sep–Dec 2025</span></li>
-      </ul>
-    </section>
-
     <section id="research" aria-labelledby="research-title">
       <h2 id="research-title">Research</h2>
       <ul>
         <li>
           <a href="https://github.com/kaimorales/cadent#how-cadent-improves-these-models" target="_blank" rel="noopener noreferrer">Apple Silicon local inference profiling</a>
-          <p>I traced a slowdown between batch sizes 16 and 17 in ggml-metal. A separate fix to the Core ML FastConformer cache cut word error rates on LibriSpeech by a factor of 2.9.</p>
+          <p>I traced a ggml-metal slowdown at batch size 17. Fixing a separate Core ML cache bug cut the LibriSpeech word error rate by a factor of 2.9.</p>
         </li>
         <li>
           <a href="https://www.moshi.pitt.edu/projects" target="_blank" rel="noopener noreferrer">Oncology symptom causal modeling (ROSA)</a>
@@ -95,13 +81,23 @@
       </ul>
     </section>
 
-    <section id="awards" aria-labelledby="awards-title">
-      <h2 id="awards-title">Awards</h2>
-      <ul>
-        <li>TartanHacks 2026 (CMU) — 1st place, Best AI for Decision Support</li>
-        <li>Pitt Big Idea Competition (2026) — $5K winner</li>
-        <li>Claude AI Hackathon 2025 (Anthropic) — 1st place, Best Overall</li>
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <ul class="experience">
+        <li><a href="https://harlen.ai" target="_blank" rel="noopener noreferrer">Harlen</a><span>Co-founder</span><span class="when">Feb 2026–present</span></li>
+        <li><a href="https://www.tesla.com" target="_blank" rel="noopener noreferrer">Tesla</a><span>AI Engineer Intern</span><span class="when">Sep–Dec 2026</span></li>
+        <li><a href="https://www.ppg.com" target="_blank" rel="noopener noreferrer">PPG</a><span>AI Engineer Intern</span><span class="when">May–Aug 2026</span></li>
+        <li><a href="https://www.upmc.com" target="_blank" rel="noopener noreferrer">UPMC</a><span>Data Science Intern</span><span class="when">May–Aug 2026</span></li>
       </ul>
+      <details>
+        <summary>Earlier roles</summary>
+        <ul class="experience">
+          <li><a href="https://pittsburghpanthers.com/sports/football" target="_blank" rel="noopener noreferrer">Pitt Athletics</a><span>Data Science Intern</span><span class="when">Jan–Apr 2026</span></li>
+          <li><a href="https://mybrandi.ai" target="_blank" rel="noopener noreferrer">Brandi AI</a><span>Data Science Intern</span><span class="when">Dec 2025–Mar 2026</span></li>
+          <li><a href="https://www.sci.pitt.edu" target="_blank" rel="noopener noreferrer">Pitt SCI</a><span>Research Software Engineer</span><span class="when">Oct–Dec 2025</span></li>
+          <li><a href="https://www.pittnews.com" target="_blank" rel="noopener noreferrer">The Pitt News</a><span>Data Analytics Intern</span><span class="when">Sep–Dec 2025</span></li>
+        </ul>
+      </details>
     </section>
 
     <section id="about" aria-labelledby="about-title">
