@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Books — Kai Murakami Morales</title>
-  <meta name="description" content="Two novels I love, Stoner by John Williams and East of Eden by John Steinbeck.">
+  <meta name="description" content="Kai Murakami Morales’s reading log, including favorites Stoner and Project Hail Mary.">
   <link rel="canonical" href="https://kmurakami.com/books/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Books — Kai Murakami Morales">
-  <meta property="og:description" content="Two novels I love, Stoner by John Williams and East of Eden by John Steinbeck.">
+  <meta property="og:description" content="Kai Murakami Morales’s reading log, including favorites Stoner and Project Hail Mary.">
   <meta property="og:url" content="https://kmurakami.com/books/">
   <meta property="og:image" content="https://kmurakami.com/banner.jpg">
-  <link rel="stylesheet" href="../styles.css?v=17">
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <script defer src="shelf.js"></script>
 </head>
 <body class="inside">
   <main>
@@ -20,20 +21,313 @@
       <h1>Books</h1>
       <a href="https://www.goodreads.com/user/show/176253177-kai" target="_blank" rel="noopener noreferrer">Goodreads <span aria-hidden="true">↗</span></a>
     </header>
-    <ul class="shelf">
+    <div class="shelf-tools" hidden>
+      <div role="group" aria-label="Show books">
+        <button type="button" data-filter="all" aria-pressed="true">All <span>36</span></button>
+        <button type="button" data-filter="favorites" aria-pressed="false">Favorites <span>2</span></button>
+      </div>
+      <div role="group" aria-label="Layout">
+        <button type="button" data-view="covers" aria-label="Cover view" aria-pressed="true" title="Cover view">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/>
+            <rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/>
+          </svg>
+        </button>
+        <button type="button" data-view="list" aria-label="List view with finish dates" aria-pressed="false" title="List view with finish dates">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5">
+            <path d="M1.5 3h13M1.5 8h13M1.5 13h13"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <ul class="shelf" data-view="covers" aria-label="Books I’ve read">
       <li>
-        <a href="https://www.nyrb.com/products/stoner" target="_blank" rel="noopener noreferrer">
-          <img src="stoner.jpg" width="400" height="640" alt="New York Review Books edition, with a portrait of a man reading.">
-          <cite>Stoner</cite>
+        <a href="https://www.goodreads.com/search?q=Man%27s+Search+for+Meaning+Viktor+E.+Frankl" target="_blank" rel="noopener noreferrer" title="Man’s Search for Meaning">
+          <img src="meaning.jpg" width="291" height="450" aria-hidden="true" alt="Cover of Man’s Search for Meaning">
+          <cite>Man’s Search for Meaning</cite>
         </a>
-        <p>John Williams</p>
+        <span class="author">Viktor E. Frankl</span>
+        <span class="finished"><time datetime="2025-09-21">Sep 21, 2025</time></span>
       </li>
       <li>
-        <a href="https://www.penguinrandomhouse.com/books/541274/east-of-eden-by-john-steinbeck/" target="_blank" rel="noopener noreferrer">
-          <img src="eden.jpg" width="298" height="450" alt="Penguin Orange Collection edition, with a snake coiled around a branch.">
+        <a href="https://www.goodreads.com/search?q=Blink+Malcolm+Gladwell" target="_blank" rel="noopener noreferrer" title="Blink: The Power of Thinking Without Thinking">
+          <img src="blink.jpg" width="333" height="500" aria-hidden="true" alt="Cover of Blink">
+          <cite>Blink</cite>
+        </a>
+        <span class="author">Malcolm Gladwell</span>
+        <span class="finished"><time datetime="2025-08-31">Aug 31, 2025</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=How+We+Got+to+Now+Steven+Johnson" target="_blank" rel="noopener noreferrer" title="How We Got to Now: Six Innovations That Made the Modern World">
+          <img src="now.jpg" width="288" height="450" aria-hidden="true" alt="Cover of How We Got to Now">
+          <cite>How We Got to Now</cite>
+        </a>
+        <span class="author">Steven Johnson</span>
+        <span class="finished"><time datetime="2025-05-20">May 20, 2025</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=David+and+Goliath+Malcolm+Gladwell" target="_blank" rel="noopener noreferrer" title="David and Goliath: Underdogs, Misfits, and the Art of Battling Giants">
+          <img src="david.jpg" width="348" height="500" aria-hidden="true" alt="Cover of David and Goliath">
+          <cite>David and Goliath</cite>
+        </a>
+        <span class="author">Malcolm Gladwell</span>
+        <span class="finished"><time datetime="2025-05-11">May 11, 2025</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=I+Hate+the+Ivy+League+Malcolm+Gladwell" target="_blank" rel="noopener noreferrer" title="I Hate the Ivy League: Riffs and Rants on Elite Education">
+          <img src="ivy.jpg" width="400" height="400" aria-hidden="true" alt="Cover of I Hate the Ivy League">
+          <cite>I Hate the Ivy League</cite>
+        </a>
+        <span class="author">Malcolm Gladwell</span>
+        <span class="finished"><time datetime="2025-05-09">May 9, 2025</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=How+We+Learn+Benedict+Carey" target="_blank" rel="noopener noreferrer" title="How We Learn: The Surprising Truth About When, Where, and Why It Happens">
+          <img src="learn.jpg" width="295" height="450" aria-hidden="true" alt="Cover of How We Learn">
+          <cite>How We Learn</cite>
+        </a>
+        <span class="author">Benedict Carey</span>
+        <span class="finished"><time datetime="2025-05-08">May 8, 2025</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=The+Anxious+Generation+Jonathan+Haidt" target="_blank" rel="noopener noreferrer" title="The Anxious Generation: How the Great Rewiring of Childhood Caused an Epidemic of Mental Illness">
+          <img src="anxious.jpg" width="306" height="450" aria-hidden="true" alt="Cover of The Anxious Generation">
+          <cite>The Anxious Generation</cite>
+        </a>
+        <span class="author">Jonathan Haidt</span>
+        <span class="finished"><time datetime="2025-05-06">May 6, 2025</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=Atomic+Habits+James+Clear" target="_blank" rel="noopener noreferrer" title="Atomic Habits: An Easy &amp; Proven Way to Build Good Habits &amp; Break Bad Ones">
+          <img src="atomic.jpg" width="298" height="450" aria-hidden="true" alt="Cover of Atomic Habits">
+          <cite>Atomic Habits</cite>
+        </a>
+        <span class="author">James Clear</span>
+        <span class="finished"><time datetime="2025-04-29">Apr 29, 2025</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=Outliers+Malcolm+Gladwell" target="_blank" rel="noopener noreferrer" title="Outliers: The Story of Success">
+          <img src="outliers.jpg" width="333" height="500" aria-hidden="true" alt="Cover of Outliers" loading="lazy">
+          <cite>Outliers</cite>
+        </a>
+        <span class="author">Malcolm Gladwell</span>
+        <span class="finished"><time datetime="2025-04-29">Apr 29, 2025</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=So+Good+They+Can%27t+Ignore+You+Cal+Newport" target="_blank" rel="noopener noreferrer" title="So Good They Can’t Ignore You: Why Skills Trump Passion in the Quest for Work You Love">
+          <img src="skills.jpg" width="331" height="500" aria-hidden="true" alt="Cover of So Good They Can’t Ignore You" loading="lazy">
+          <cite>So Good They Can’t Ignore You</cite>
+        </a>
+        <span class="author">Cal Newport</span>
+        <span class="finished"><time datetime="2025-03-11">Mar 11, 2025</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=The+Grapes+of+Wrath+John+Steinbeck" target="_blank" rel="noopener noreferrer" title="The Grapes of Wrath">
+          <img src="grapes.jpg" width="294" height="450" aria-hidden="true" alt="Cover of The Grapes of Wrath" loading="lazy">
+          <cite>The Grapes of Wrath</cite>
+        </a>
+        <span class="author">John Steinbeck</span>
+        <span class="finished"><time datetime="2025-02-06">Feb 6, 2025</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=%24100M+Leads+Alex+Hormozi" target="_blank" rel="noopener noreferrer" title="$100M Leads: How to Get Strangers to Want to Buy Your Stuff">
+          <img src="leads.jpg" width="320" height="500" aria-hidden="true" alt="Cover of $100M Leads" loading="lazy">
+          <cite>$100M Leads</cite>
+        </a>
+        <span class="author">Alex Hormozi</span>
+        <span class="finished"><time datetime="2024-10-21">Oct 21, 2024</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=%24100M+Offers+Alex+Hormozi" target="_blank" rel="noopener noreferrer" title="$100M Offers: How to Make Offers So Good People Feel Stupid Saying No">
+          <img src="offers.jpg" width="376" height="500" aria-hidden="true" alt="Cover of $100M Offers" loading="lazy">
+          <cite>$100M Offers</cite>
+        </a>
+        <span class="author">Alex Hormozi</span>
+        <span class="finished"><time datetime="2024-10-18">Oct 18, 2024</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=The+Millionaire+Fastlane+M.J.+DeMarco" target="_blank" rel="noopener noreferrer" title="The Millionaire Fastlane: Crack the Code to Wealth and Live Rich for a Lifetime!">
+          <img src="fastlane.jpg" width="334" height="500" aria-hidden="true" alt="Cover of The Millionaire Fastlane" loading="lazy">
+          <cite>The Millionaire Fastlane</cite>
+        </a>
+        <span class="author">M.J. DeMarco</span>
+        <span class="finished"><time datetime="2024-10-18">Oct 18, 2024</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=Rich+Dad+Poor+Dad+Robert+T.+Kiyosaki" target="_blank" rel="noopener noreferrer" title="Rich Dad Poor Dad: What the Rich Teach Their Kids About Money—That the Poor and Middle Class Do Not!">
+          <img src="rich.jpg" width="333" height="500" aria-hidden="true" alt="Cover of Rich Dad Poor Dad" loading="lazy">
+          <cite>Rich Dad Poor Dad</cite>
+        </a>
+        <span class="author">Robert T. Kiyosaki</span>
+        <span class="finished"><time datetime="2024-10-15">Oct 15, 2024</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=A+Mind+for+Numbers+Barbara+Oakley" target="_blank" rel="noopener noreferrer" title="A Mind for Numbers: How to Excel at Math and Science (Even If You Flunked Algebra)">
+          <img src="numbers.jpg" width="300" height="450" aria-hidden="true" alt="Cover of A Mind for Numbers" loading="lazy">
+          <cite>A Mind for Numbers</cite>
+        </a>
+        <span class="author">Barbara Oakley</span>
+        <span class="finished"><time datetime="2024-10-09">Oct 9, 2024</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=The+Almanack+of+Naval+Ravikant+Eric+Jorgenson" target="_blank" rel="noopener noreferrer" title="The Almanack of Naval Ravikant: A Guide to Wealth and Happiness">
+          <img src="naval.jpg" width="324" height="500" aria-hidden="true" alt="Cover of The Almanack of Naval Ravikant" loading="lazy">
+          <cite>The Almanack of Naval Ravikant</cite>
+        </a>
+        <span class="author">Eric Jorgenson</span>
+        <span class="finished"><time datetime="2024-10-02">Oct 2, 2024</time></span>
+      </li>
+      <li data-favorite>
+        <a href="https://www.goodreads.com/search?q=Project+Hail+Mary+Andy+Weir" target="_blank" rel="noopener noreferrer" title="Project Hail Mary">
+          <img src="hail-mary.jpg" width="298" height="450" aria-hidden="true" alt="Cover of Project Hail Mary" loading="lazy">
+          <cite>Project Hail Mary</cite>
+        </a>
+        <span class="author">Andy Weir</span>
+        <span class="finished"><time datetime="2024-09-30">Sep 30, 2024</time></span>
+      </li>
+      <li data-favorite>
+        <a href="https://www.nyrb.com/products/stoner" target="_blank" rel="noopener noreferrer" title="Stoner">
+          <img src="stoner.jpg" width="400" height="640" aria-hidden="true" alt="Cover of Stoner" loading="lazy">
+          <cite>Stoner</cite>
+        </a>
+        <span class="author">John Williams</span>
+        <span class="finished"><time datetime="2024-09-23">Sep 23, 2024</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=Digital+Minimalism+Cal+Newport" target="_blank" rel="noopener noreferrer" title="Digital Minimalism: Choosing a Focused Life in a Noisy World">
+          <img src="digital.jpg" width="298" height="450" aria-hidden="true" alt="Cover of Digital Minimalism" loading="lazy">
+          <cite>Digital Minimalism</cite>
+        </a>
+        <span class="author">Cal Newport</span>
+        <span class="finished"><time datetime="2024-09-03">Sep 3, 2024</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=Deep+Work+Cal+Newport" target="_blank" rel="noopener noreferrer" title="Deep Work: Rules for Focused Success in a Distracted World">
+          <img src="deep.jpg" width="331" height="500" aria-hidden="true" alt="Cover of Deep Work" loading="lazy">
+          <cite>Deep Work</cite>
+        </a>
+        <span class="author">Cal Newport</span>
+        <span class="finished"><time datetime="2024-08-22">Aug 22, 2024</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=This+Is+Water+David+Foster+Wallace" target="_blank" rel="noopener noreferrer" title="This Is Water: Some Thoughts, Delivered on a Significant Occasion, about Living a Compassionate Life">
+          <img src="water.jpg" width="342" height="500" aria-hidden="true" alt="Cover of This Is Water" loading="lazy">
+          <cite>This Is Water</cite>
+        </a>
+        <span class="author">David Foster Wallace</span>
+        <span class="finished"><time datetime="2024-03-11">Mar 11, 2024</time></span>
+      </li>
+      <li>
+        <a href="https://www.penguinrandomhouse.com/books/541274/east-of-eden-by-john-steinbeck/" target="_blank" rel="noopener noreferrer" title="East of Eden">
+          <img src="eden.jpg" width="298" height="450" aria-hidden="true" alt="Cover of East of Eden" loading="lazy">
           <cite>East of Eden</cite>
         </a>
-        <p>John Steinbeck</p>
+        <span class="author">John Steinbeck</span>
+        <span class="finished"><time datetime="2024-01">Jan 2024</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=The+Stranger+Albert+Camus" target="_blank" rel="noopener noreferrer" title="The Stranger">
+          <img src="stranger.jpg" width="291" height="450" aria-hidden="true" alt="Cover of The Stranger" loading="lazy">
+          <cite>The Stranger</cite>
+        </a>
+        <span class="author">Albert Camus</span>
+        <span class="finished"><time datetime="2024-01">Jan 2024</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=Can%27t+Hurt+Me+David+Goggins" target="_blank" rel="noopener noreferrer" title="Can’t Hurt Me: Master Your Mind and Defy the Odds">
+          <img src="hurt.jpg" width="333" height="500" aria-hidden="true" alt="Cover of Can’t Hurt Me" loading="lazy">
+          <cite>Can’t Hurt Me</cite>
+        </a>
+        <span class="author">David Goggins</span>
+        <span class="finished"><time datetime="2024-01">Jan 2024</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=The+Great+Gatsby+F.+Scott+Fitzgerald" target="_blank" rel="noopener noreferrer" title="The Great Gatsby">
+          <img src="gatsby.jpg" width="328" height="500" aria-hidden="true" alt="Cover of The Great Gatsby" loading="lazy">
+          <cite>The Great Gatsby</cite>
+        </a>
+        <span class="author">F. Scott Fitzgerald</span>
+        <span class="finished"><time datetime="2023-05-10">May 10, 2023</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=The+Subtle+Art+of+Not+Giving+a+F%2Ack+Mark+Manson" target="_blank" rel="noopener noreferrer" title="The Subtle Art of Not Giving a F*ck: A Counterintuitive Approach to Living a Good Life">
+          <img src="subtle.jpg" width="334" height="500" aria-hidden="true" alt="Cover of The Subtle Art of Not Giving a F*ck" loading="lazy">
+          <cite>The Subtle Art of Not Giving a F*ck</cite>
+        </a>
+        <span class="author">Mark Manson</span>
+        <span class="finished"><time datetime="2022-07-08">Jul 8, 2022</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=The+Lessons+of+History+Will+Durant" target="_blank" rel="noopener noreferrer" title="The Lessons of History">
+          <img src="history.jpg" width="325" height="500" aria-hidden="true" alt="Cover of The Lessons of History" loading="lazy">
+          <cite>The Lessons of History</cite>
+        </a>
+        <span class="author">Will Durant</span>
+        <span class="finished"><time datetime="2022-03-21">Mar 21, 2022</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=Of+Mice+and+Men+John+Steinbeck" target="_blank" rel="noopener noreferrer" title="Of Mice and Men">
+          <img src="mice.jpg" width="255" height="450" aria-hidden="true" alt="Cover of Of Mice and Men" loading="lazy">
+          <cite>Of Mice and Men</cite>
+        </a>
+        <span class="author">John Steinbeck</span>
+        <span class="finished"><time datetime="2022-02-10">Feb 10, 2022</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=Where+the+Red+Fern+Grows+Wilson+Rawls" target="_blank" rel="noopener noreferrer" title="Where the Red Fern Grows">
+          <img src="fern.jpg" width="306" height="450" aria-hidden="true" alt="Cover of Where the Red Fern Grows" loading="lazy">
+          <cite>Where the Red Fern Grows</cite>
+        </a>
+        <span class="author">Wilson Rawls</span>
+        <span class="finished"><time datetime="2021-07-26">Jul 26, 2021</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=Animal+Farm+George+Orwell" target="_blank" rel="noopener noreferrer" title="Animal Farm">
+          <img src="farm.jpg" width="251" height="450" aria-hidden="true" alt="Cover of Animal Farm" loading="lazy">
+          <cite>Animal Farm</cite>
+        </a>
+        <span class="author">George Orwell</span>
+        <span class="finished"><time datetime="2020-12">Dec 2020</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=To+Kill+a+Mockingbird+Harper+Lee" target="_blank" rel="noopener noreferrer" title="To Kill a Mockingbird">
+          <img src="mockingbird.jpg" width="432" height="648" aria-hidden="true" alt="Cover of To Kill a Mockingbird" loading="lazy">
+          <cite>To Kill a Mockingbird</cite>
+        </a>
+        <span class="author">Harper Lee</span>
+        <span class="finished"><time datetime="2020-10-31">Oct 31, 2020</time></span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=Macbeth+William+Shakespeare" target="_blank" rel="noopener noreferrer" title="Macbeth">
+          <img src="macbeth.jpg" width="309" height="500" aria-hidden="true" alt="Cover of Macbeth" loading="lazy">
+          <cite>Macbeth</cite>
+        </a>
+        <span class="author">William Shakespeare</span>
+        <span class="finished">Undated</span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=The+Way+of+the+Superior+Man+David+Deida" target="_blank" rel="noopener noreferrer" title="The Way of the Superior Man: A Spiritual Guide to Mastering the Challenges of Women, Work, and Sexual Desire">
+          <img src="superior.jpg" width="344" height="500" aria-hidden="true" alt="Cover of The Way of the Superior Man" loading="lazy">
+          <cite>The Way of the Superior Man</cite>
+        </a>
+        <span class="author">David Deida</span>
+        <span class="finished">Undated</span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=The+48+Laws+of+Power+Robert+Greene" target="_blank" rel="noopener noreferrer" title="The 48 Laws of Power">
+          <img src="power.jpg" width="316" height="450" aria-hidden="true" alt="Cover of The 48 Laws of Power" loading="lazy">
+          <cite>The 48 Laws of Power</cite>
+        </a>
+        <span class="author">Robert Greene</span>
+        <span class="finished">Undated</span>
+      </li>
+      <li>
+        <a href="https://www.goodreads.com/search?q=The+Importance+of+Being+Earnest+Oscar+Wilde" target="_blank" rel="noopener noreferrer" title="The Importance of Being Earnest">
+          <img src="earnest.jpg" width="313" height="500" aria-hidden="true" alt="Cover of The Importance of Being Earnest" loading="lazy">
+          <cite>The Importance of Being Earnest</cite>
+        </a>
+        <span class="author">Oscar Wilde</span>
+        <span class="finished">Undated</span>
       </li>
     </ul>
   </main>

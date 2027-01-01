@@ -17,6 +17,8 @@ class Page(HTMLParser):
         self.charset = None
         self.main_count = 0
         self.scripts = []
+        self.dates, self.favorites = [], []
+        self._in_favorite = False
         self.sections = {}
         self.disclosures = []
         self._in_details = False
@@ -48,8 +50,14 @@ class Page(HTMLParser):
                 self.meta_props[attrs['property']] = attrs['content']
         elif tag == 'link' and attrs.get('rel') == 'canonical' and attrs.get('href'):
             self.canonicals.append(attrs['href'])
+        elif tag == 'time' and 'datetime' in attrs:
+            self.dates.append(attrs['datetime'])
+        elif tag == 'li':
+            self._in_favorite = 'data-favorite' in attrs
         elif tag == 'img':
             self.images.append(attrs)
+            if self._in_favorite:
+                self.favorites.append(attrs['src'])
         elif tag == 'a' and attrs.get('target') == '_blank':
             self.blank_links.append(attrs)
         elif tag == 'main':
@@ -62,6 +70,8 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == 'details':
             self._in_details = False
+        if tag == 'li':
+            self._in_favorite = False
         if tag == self._tag:
             self._tag = None
 
@@ -98,6 +108,7 @@ class SiteTests(unittest.TestCase):
                     'index.html': ['home.js'],
                     'work/index.html': ['../home.js'],
                     'projects/index.html': ['activity.js'],
+                    'books/index.html': ['shelf.js'],
                 }
                 self.assertEqual([urlsplit(item['src']).path for item in page.scripts], scripts.get(path, []))
                 for script in page.scripts:
@@ -144,9 +155,15 @@ class SiteTests(unittest.TestCase):
 
     def test_books(self):
         books = Page(ROOT / 'books/index.html')
-        self.assertEqual([img['src'] for img in books.images], ['stoner.jpg', 'eden.jpg'])
+        self.assertEqual(len(books.images), 36)
+        self.assertEqual(len({img['src'] for img in books.images}), 36)
+        self.assertEqual(books.favorites, ['hail-mary.jpg', 'stoner.jpg'])
+        self.assertEqual(len(books.dates), 32)
+        self.assertEqual(books.dates, sorted(books.dates, reverse=True))
+        self.assertEqual(books.dates.count('2024-01'), 3)
+        self.assertIn('2020-12', books.dates)
         self.assertIn('https://www.goodreads.com/user/show/176253177-kai', books.refs)
-        self.assertEqual(len(books.blank_links), 3)
+        self.assertEqual(len(books.blank_links), 37)
 
     def test_earlier_roles_start_collapsed(self):
         work = Page(ROOT / 'work/index.html')
