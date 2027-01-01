@@ -10,7 +10,7 @@ The homepage links to [photos](photography/index.html), [blog](blog/index.html),
 - [Books](books/index.html) is a static snapshot of [Kai’s Goodreads shelf](https://www.goodreads.com/user/show/176253177-kai). Add new reads in descending finish order, keep undated books last, mark favorites with `data-favorite`, and update the two counts. The local jacket thumbnails come from New York Review Books, Penguin Random House, Amazon and Apple Books.
 - GitHub, LinkedIn and X marks come from [Simple Icons v12](https://github.com/simple-icons/simple-icons/tree/12.4.0).
 - `home.js` shows Eastern time (EST or EDT) using America/New_York and redirects old section bookmarks on the homepage and Work.
-- Only Projects requests the public calendar for [@kaimorales](https://github.com/kaimorales) through the [GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api). The browser requests it on page load, when returning to the tab, and every 15 minutes while visible. The upstream data may be cached. No API key is needed. If a refresh fails, the profile link and any previously loaded graph remain available.
+- Only Projects requests the public calendar for [@kaimorales](https://github.com/kaimorales) through the [GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api). The graph shows January through December of the current year and counts contributions through today in Eastern time. The browser requests it on page load, when returning to the tab, and every 15 minutes while visible. The upstream data may be cached. No API key is needed. If a refresh fails, the profile link and any previously loaded graph remain available.
 
 ## Verify
 

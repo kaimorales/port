@@ -345,6 +345,7 @@ details .experience { margin-top: 0.75rem; }
   background: #e9e8e4;
   border-radius: 15%;
 }
+#calendar span:not([data-day]) { opacity: 0.5; }
 #calendar [data-level="1"] { background: #bfc4c2; }
 #calendar [data-level="2"] { background: #929d9c; }
 #calendar [data-level="3"] { background: #5f6a6a; }
