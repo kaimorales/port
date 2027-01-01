@@ -37,7 +37,6 @@ function draw(days, today) {
   calendar.tabIndex = 0;
   calendar.setAttribute('role', 'group');
   calendar.setAttribute('aria-label', total + '. Use arrow keys to explore daily counts.');
-  calendar.hidden = false;
 
   let selected;
   function show(index) {

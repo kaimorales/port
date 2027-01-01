@@ -104,9 +104,8 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(page.main_count, 1)
                 self.assertEqual(page.h1s, [title])
                 scripts = {
-                    'index.html': ['home.js'],
+                    'index.html': ['home.js', 'activity.js'],
                     'work/index.html': ['../home.js'],
-                    'projects/index.html': ['activity.js'],
                     'books/index.html': ['shelf.js'],
                 }
                 self.assertEqual([urlsplit(item['src']).path for item in page.scripts], scripts.get(path, []))
@@ -125,6 +124,9 @@ class SiteTests(unittest.TestCase):
         ])
         self.assertEqual([link['aria-label'] for link in home.blank_links], ['GitHub', 'LinkedIn', 'X'])
         self.assertIn('mailto:kaimorales75@gmail.com', home.refs)
+        self.assertIn('https://github.com/kaimorales', home.refs)
+        self.assertIn('calendar', home.ids)
+        self.assertIn('activity-count', home.ids)
         self.assertEqual([img.get('src') for img in home.images], ['photography/spray.jpg'])
         self.assertEqual((home.images[0]['width'], home.images[0]['height']), ('1600', '666'))
 
@@ -140,8 +142,7 @@ class SiteTests(unittest.TestCase):
     def test_projects_and_blog(self):
         projects = Page(ROOT / 'projects/index.html')
         self.assertIn('https://kansa.sh', projects.refs)
-        self.assertIn('calendar', projects.ids)
-        self.assertIn('https://github.com/kaimorales', projects.refs)
+        self.assertNotIn('calendar', projects.ids)
         self.assertIn('../writing/kansa/index.html', projects.refs)
         self.assertIn('../writing/kansa/index.html', Page(ROOT / 'blog/index.html').refs)
         self.assertIn('../../blog/index.html', Page(ROOT / 'writing/kansa/index.html').refs)
