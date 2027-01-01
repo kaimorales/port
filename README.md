@@ -1,10 +1,12 @@
 # Kai Murakami Morales
 
-Static portfolio hosted on GitHub Pages at [kmurakami.com](https://kmurakami.com). Open `index.html` directly. All pages work without JavaScript, a server, or a build step.
+Static portfolio hosted on GitHub Pages at [kmurakami.com](https://kmurakami.com). Open `index.html` directly. There is no build step.
 
-The homepage, [In motion](photography/index.html), and [Kansa essay](writing/kansa/index.html) share `styles.css`. Section links such as `#writing` and `#projects` work directly. Inter and Geist Mono (for code) are served locally with their licenses in `fonts/`.
+The homepage links to [photography](photography/index.html), the [Kansa essay](writing/kansa/index.html), [work](work/index.html), [about](about/index.html), and email. The pages share `styles.css`. The fonts in `fonts/` are served locally with their licenses.
 
-The homepage uses the original Camille Pissarro landscape in `banner.jpg` (1600 × 604). It also appears in social previews of the homepage and essay. The photography page uses its opening photograph.
+The homepage uses Camille Pissarro’s landscape in `banner.jpg`. All seven photographs in *In motion* are by Kai Murakami Morales.
+
+Only the homepage loads `home.js`. It displays Pittsburgh time using the America/New_York time zone and redirects old section links to Work or About. Without JavaScript, the city and all navigation links remain visible.
 
 ## Verify
 
@@ -12,4 +14,4 @@ The homepage uses the original Camille Pissarro landscape in `banner.jpg` (1600 
 python3 -B -m unittest discover -s tests -v
 ```
 
-At desktop and phone widths, check the painting crop, expand Earlier roles, follow the essay link, and open a full-size photo. The gallery pairs two portraits side by side on larger screens. On narrow screens the benchmark table and code diff scroll horizontally within the article.
+Check the homepage at desktop and phone widths. Verify the Pittsburgh clock from another time zone, open each page, and follow its return link. On Work, expand Earlier roles. Open a full-size photo and check that the essay table and code diff scroll within their containers on narrow screens.

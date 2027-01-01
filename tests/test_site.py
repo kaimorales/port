@@ -76,45 +76,58 @@ class Page(HTMLParser):
 
 
 class SiteTests(unittest.TestCase):
-    def test_static_pages_with_expected_sections(self):
-        html_files = sorted(f.relative_to(ROOT).as_posix() for f in ROOT.rglob('*.html'))
-        self.assertEqual(html_files, ['index.html', 'photography/index.html', 'writing/kansa/index.html'])
+    def test_page_structure(self):
+        pages = {
+            'index.html': 'Kai Murakami Morales',
+            'about/index.html': 'About',
+            'work/index.html': 'Work',
+            'photography/index.html': 'In motion',
+            'writing/kansa/index.html': 'What improved my AI code reviewer, and what wasted tokens',
+        }
+        self.assertEqual({f.relative_to(ROOT).as_posix() for f in ROOT.rglob('*.html')}, set(pages))
+        for path, title in pages.items():
+            with self.subTest(page=path):
+                page = Page(ROOT / path)
+                self.assertEqual(page.lang, 'en')
+                self.assertEqual(page.main_count, 1)
+                self.assertEqual(page.h1s, [title])
+                if path != 'index.html':
+                    self.assertFalse(page.scripts)
+                    self.assertIn('../' * path.count('/') + 'index.html', page.refs)
 
+    def test_homepage(self):
         home = Page(ROOT / 'index.html')
-        self.assertEqual(home.lang, 'en')
-        self.assertEqual(home.main_count, 1)
-        self.assertEqual(home.h1s, ['Kai Murakami Morales'])
-        self.assertEqual(home.h2s, ['Writing', 'Projects', 'Research', 'Experience', 'About'])
-        for heading in home.h2s:
-            section_id = heading.lower()
-            with self.subTest(section=section_id):
-                self.assertIn(section_id, home.sections)
-                self.assertNotIn('hidden', home.sections[section_id])
-                self.assertIn(home.sections[section_id].get('aria-labelledby'), home.ids)
-        self.assertIn('https://kansa.sh', home.refs)
-        self.assertIn('writing/kansa/index.html', home.refs)
-        self.assertFalse(home.scripts)
-        self.assertIn("Camille Pissarro", home.images[0]['alt'])
-        self.assertEqual((home.images[0]['width'], home.images[0]['height']), ('1600', '604'))
+        self.assertFalse(home.h2s)
+        self.assertEqual([script.get('src') for script in home.scripts], ['home.js'])
+        self.assertIn('defer', home.scripts[0])
+        for page in ('photography', 'writing/kansa', 'work', 'about'):
+            self.assertIn(f'{page}/index.html', home.refs)
+        self.assertIn('mailto:kaimorales75@gmail.com', home.refs)
         self.assertEqual([img.get('src') for img in home.images], ['banner.jpg'])
+        self.assertIn('Camille Pissarro', home.images[0]['alt'])
+        self.assertEqual((home.images[0]['width'], home.images[0]['height']), ('1600', '604'))
 
-        article = Page(ROOT / 'writing/kansa/index.html')
-        self.assertEqual(article.lang, 'en')
-        self.assertEqual(article.main_count, 1)
-        self.assertEqual(article.h1s, ['What improved my AI code reviewer, and what wasted tokens'])
-        self.assertIn('../../index.html#writing', article.refs)
-        self.assertFalse(article.scripts)
+    def test_work_sections(self):
+        work = Page(ROOT / 'work/index.html')
+        self.assertEqual(work.h2s, ['Projects', 'Writing', 'Research', 'Experience'])
+        for heading in work.h2s:
+            with self.subTest(section=heading):
+                section = work.sections[heading.lower()]
+                self.assertNotIn('hidden', section)
+                self.assertIn(section.get('aria-labelledby'), work.ids)
+        self.assertIn('https://kansa.sh', work.refs)
+        self.assertIn('../writing/kansa/index.html', work.refs)
 
     def test_earlier_roles_start_collapsed(self):
-        home = Page(ROOT / 'index.html')
-        self.assertEqual(len(home.disclosures), 1)
-        attrs, earlier = home.disclosures[0]
+        work = Page(ROOT / 'work/index.html')
+        self.assertEqual(len(work.disclosures), 1)
+        attrs, earlier = work.disclosures[0]
         self.assertNotIn('open', attrs)
         self.assertEqual(len(earlier), 4)
         self.assertIn('https://www.pittnews.com', earlier)
         for link in ('https://harlen.ai', 'https://www.tesla.com',
                      'https://www.ppg.com', 'https://www.upmc.com'):
-            self.assertIn(link, home.refs)
+            self.assertIn(link, work.refs)
             self.assertNotIn(link, earlier)
 
     def test_photography_gallery(self):
@@ -124,7 +137,8 @@ class SiteTests(unittest.TestCase):
         self.assertFalse(gallery.scripts)
         self.assertIn('../index.html', gallery.refs)
         images = {img['src'] for img in gallery.images}
-        self.assertEqual(len(images), 6)
+        self.assertEqual(len(images), 7)
+        self.assertEqual(gallery.images[0]['src'], 'spray.jpg')
         for src in images:
             self.assertEqual(gallery.refs.count(src), 2, 'Each photo should link to the full image')
 
@@ -172,6 +186,8 @@ class SiteTests(unittest.TestCase):
         origin = f'https://{domain}/'
         expectations = [
             ('index.html', origin, 'website', 'Kai Murakami Morales'),
+            ('about/index.html', f'{origin}about/', 'website', 'About — Kai Murakami Morales'),
+            ('work/index.html', f'{origin}work/', 'website', 'Work — Kai Murakami Morales'),
             ('photography/index.html', f'{origin}photography/', 'website', 'In motion — Photographs by Kai Murakami Morales'),
             ('writing/kansa/index.html', f'{origin}writing/kansa/', 'article', 'What improved my AI code reviewer, and what wasted tokens'),
         ]
