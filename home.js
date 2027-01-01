@@ -13,18 +13,19 @@ if (destination && !document.getElementById(section)) {
 
 const clock = document.querySelector('.clock time');
 if (clock) {
-  const pittsburgh = new Intl.DateTimeFormat('en-US', {
+  const easternTime = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/New_York',
     hourCycle: 'h23',
     hour: '2-digit',
     minute: '2-digit',
-    second: '2-digit'
+    second: '2-digit',
+    timeZoneName: 'short'
   });
 
   function showTime() {
     const now = new Date();
     clock.dateTime = now.toISOString();
-    clock.textContent = pittsburgh.format(now);
+    clock.textContent = easternTime.format(now);
   }
 
   showTime();

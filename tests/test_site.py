@@ -99,7 +99,7 @@ class SiteTests(unittest.TestCase):
                     'work/index.html': ['../home.js'],
                     'projects/index.html': ['activity.js'],
                 }
-                self.assertEqual([item['src'] for item in page.scripts], scripts.get(path, []))
+                self.assertEqual([urlsplit(item['src']).path for item in page.scripts], scripts.get(path, []))
                 for script in page.scripts:
                     self.assertIn('defer', script)
                 if path != 'index.html':
@@ -108,6 +108,7 @@ class SiteTests(unittest.TestCase):
     def test_homepage(self):
         home = Page(ROOT / 'index.html')
         self.assertFalse(home.h2s)
+        self.assertNotIn('Pittsburgh, PA', (ROOT / 'index.html').read_text())
         self.assertEqual([link for link in home.refs if link.endswith('/index.html')], [
             'photography/index.html', 'blog/index.html', 'work/index.html',
             'projects/index.html', 'books/index.html', 'about/index.html'
@@ -144,7 +145,8 @@ class SiteTests(unittest.TestCase):
     def test_books(self):
         books = Page(ROOT / 'books/index.html')
         self.assertEqual([img['src'] for img in books.images], ['stoner.jpg', 'eden.jpg'])
-        self.assertEqual(len(books.blank_links), 2)
+        self.assertIn('https://www.goodreads.com/user/show/176253177-kai', books.refs)
+        self.assertEqual(len(books.blank_links), 3)
 
     def test_earlier_roles_start_collapsed(self):
         work = Page(ROOT / 'work/index.html')

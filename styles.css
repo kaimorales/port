@@ -102,8 +102,8 @@ nav {
   letter-spacing: inherit;
 }
 
-.clock span, .clock time { white-space: nowrap; }
-.clock span::before, .clock time::before {
+.clock time { white-space: nowrap; }
+.clock time::before {
   content: "·";
   margin-inline: clamp(0.3rem, 1.75vw, 0.5rem);
 }
@@ -229,6 +229,16 @@ details .experience { margin-top: 0.75rem; }
 }
 
 /* Books */
+.books-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+.books-heading h1 { margin: 0; }
+.books-heading a { color: var(--muted); font-size: 0.875rem; }
+
 .shelf {
   display: flex;
   align-items: flex-start;
