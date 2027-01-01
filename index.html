@@ -4,22 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kai Murakami Morales</title>
-  <meta name="description" content="Kai Murakami Morales — AI engineering, evals, and open source.">
+  <meta name="description" content="Kai Murakami Morales — Co-founder of Harlen. Writing, AI evals, and open-source tools for code review and dictation.">
   <link rel="canonical" href="https://kmurakami.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kai Murakami Morales">
-  <meta property="og:description" content="AI engineering, evals, and open source">
+  <meta property="og:description" content="Open-source software, writing, and research.">
   <meta property="og:url" content="https://kmurakami.com/">
   <meta property="og:image" content="https://kmurakami.com/banner.jpg">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
   <main id="home">
     <header>
-      <img src="banner.jpg" width="1680" height="960"
-           alt="Claude Monet’s Flowered Riverbank, Argenteuil. Sunlight on the Seine beyond white flowers and a small boat.">
+      <figure>
+        <img src="banner.jpg" width="1600" height="604"
+             alt="A landscape by Camille Pissarro. Haystacks and two figures in a field beneath a pale blue sky.">
+        <figcaption>Camille Pissarro</figcaption>
+      </figure>
       <h1>Kai Murakami Morales</h1>
-      <p>I co-founded <a href="https://harlen.ai" target="_blank" rel="noopener noreferrer">Harlen</a> and study economics at the University of Pittsburgh. <span>I’m interested in AI engineering, evals, and open source.</span></p>
+      <p>I co-founded <a href="https://harlen.ai" target="_blank" rel="noopener noreferrer">Harlen</a> and study economics at the University of Pittsburgh.</p>
+      <p>I grew up in Northern Virginia and spent six years in Tokyo. That’s where I got into photography and motorsports.</p>
       <nav aria-label="Contact">
         <a href="https://github.com/kaimorales" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/kaimorales" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -32,9 +36,35 @@
       <h2 id="writing-title">Writing</h2>
       <div class="essay">
         <a href="writing/kansa/index.html">What improved my AI code reviewer, and what wasted tokens</a>
-        <p>My code reviewer caught two serious bugs. Why didn’t it report them?</p>
+        <p>The model found two serious bugs. My 12‑comment limit hid them both.</p>
         <time class="when" datetime="2026-12">Dec 2026</time>
       </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <ul>
+        <li>
+          <a href="https://kansa.sh" target="_blank" rel="noopener noreferrer">Kansa</a>
+          <p>An <a href="https://github.com/kaimorales/kansa" target="_blank" rel="noopener noreferrer">open-source</a> Rust code reviewer for your AI CLI.</p>
+        </li>
+        <li>
+          <a href="https://github.com/kaimorales/cadent" target="_blank" rel="noopener noreferrer">Cadent</a>
+          <p>Local Mac dictation. About 64 ms from key release to text.</p>
+        </li>
+        <li>
+          <a href="https://kaimorales.github.io/v02/" target="_blank" rel="noopener noreferrer">VO2</a>
+          <p>Finds patterns in your wearable data and links to related studies.</p>
+        </li>
+        <li>
+          <a href="https://github.com/nguyenvdan/Colyni" target="_blank" rel="noopener noreferrer">Colyni</a>
+          <p>Runs one language model across a roomful of MacBooks.</p>
+        </li>
+        <li>
+          <a href="https://cfbrank.org" target="_blank" rel="noopener noreferrer">cfbrank.org</a>
+          <p>A college football Top 25 based on game results.</p>
+        </li>
+      </ul>
     </section>
 
     <section id="experience" aria-labelledby="experience-title">
@@ -51,42 +81,16 @@
       </ul>
     </section>
 
-    <section id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
-      <ul>
-        <li>
-          <a href="https://kansa.sh" target="_blank" rel="noopener noreferrer">Kansa</a>
-          <p>An open-source Rust code reviewer that uses your AI CLI. It scored 86.14% F1 on 25 Validation Bench PRs at about $1.05 per review. <a href="https://github.com/kaimorales/kansa" target="_blank" rel="noopener noreferrer">Code</a>&nbsp;·&nbsp;<a href="writing/kansa/index.html">Write‑up</a></p>
-        </li>
-        <li>
-          <a href="https://github.com/kaimorales/cadent" target="_blank" rel="noopener noreferrer">Cadent</a>
-          <p>Local Mac dictation in Rust, C++/Metal, and Core ML. About 64 ms of key-up latency, 2.9× fewer transcription errors, and up to 24× faster local LLM rewrites.</p>
-        </li>
-        <li>
-          <a href="https://kaimorales.github.io/v02/" target="_blank" rel="noopener noreferrer">VO2</a>
-          <p>Finds patterns in one person’s wearable data using changepoint detection, FDR-corrected correlations, and citation-backed RAG. Won Best AI for Decision Support at TartanHacks 2026.</p>
-        </li>
-        <li>
-          <a href="https://github.com/nguyenvdan/Colyni" target="_blank" rel="noopener noreferrer">Colyni</a>
-          <p>Runs a single language model across a roomful of MacBooks. Built on a fork of exo at HooHacks 2026.</p>
-        </li>
-        <li>
-          <a href="https://cfbrank.org" target="_blank" rel="noopener noreferrer">cfbrank.org</a>
-          <p>Ranks the top 25 college football teams using game results.</p>
-        </li>
-      </ul>
-    </section>
-
     <section id="research" aria-labelledby="research-title">
       <h2 id="research-title">Research</h2>
       <ul>
         <li>
           <a href="https://github.com/kaimorales/cadent#how-cadent-improves-these-models" target="_blank" rel="noopener noreferrer">Apple Silicon local inference profiling</a>
-          <p>I profiled a ggml-metal slowdown at batch size 17 and contention between the Neural Engine and GPU. Fixing the Core ML FastConformer cache cut the LibriSpeech word error rate by a factor of 2.9.</p>
+          <p>I traced a slowdown between batch sizes 16 and 17 in ggml-metal. A separate fix to the Core ML FastConformer cache cut word error rates on LibriSpeech by a factor of 2.9.</p>
         </li>
         <li>
           <a href="https://www.moshi.pitt.edu/projects" target="_blank" rel="noopener noreferrer">Oncology symptom causal modeling (ROSA)</a>
-          <p>At UPMC and the MoSHI Lab, I studied how daily activity relates to fatigue in people with metastatic cancer. I used GFCI and structural equation modeling on each person’s wearable data. The code and data are private.</p>
+          <p>At UPMC’s MoSHI Lab, I used wearable data to study how daily activity relates to fatigue in people with metastatic cancer. The code and data are private.</p>
         </li>
       </ul>
     </section>
@@ -102,13 +106,8 @@
 
     <section id="about" aria-labelledby="about-title">
       <h2 id="about-title">About</h2>
-      <p>I grew up in Northern Virginia and spent six years in Tokyo (ASIJ), where I got into motorsports and photography.</p>
-      <p>I play soccer and follow college football. Two books I love are <cite>Stoner</cite> by John Williams and <cite>East of Eden</cite> by John Steinbeck.</p>
+      <p>I play soccer, follow college football, and have a soft spot for the Alfa Romeo Giulia Quadrifoglio. Two books I love are <cite>Stoner</cite> by John Williams and <cite>East of Eden</cite> by John Steinbeck.</p>
     </section>
-
-    <footer>
-      Claude Monet, <a href="https://www.polamuseum.or.jp/en/collection/006-0467/" target="_blank" rel="noopener noreferrer">Flowered Riverbank, Argenteuil</a>, 1877
-    </footer>
   </main>
 </body>
 </html>

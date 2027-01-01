@@ -75,7 +75,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(home.lang, 'en')
         self.assertEqual(home.main_count, 1)
         self.assertEqual(home.h1s, ['Kai Murakami Morales'])
-        self.assertEqual(home.h2s, ['Writing', 'Experience', 'Projects', 'Research', 'Awards', 'About'])
+        self.assertEqual(home.h2s, ['Writing', 'Projects', 'Experience', 'Research', 'Awards', 'About'])
         for heading in home.h2s:
             section_id = heading.lower()
             with self.subTest(section=section_id):
@@ -85,6 +85,8 @@ class SiteTests(unittest.TestCase):
         self.assertIn('https://kansa.sh', home.refs)
         self.assertIn('writing/kansa/index.html', home.refs)
         self.assertFalse(home.scripts)
+        self.assertIn("Camille Pissarro", home.images[0]['alt'])
+        self.assertEqual((home.images[0]['width'], home.images[0]['height']), ('1600', '604'))
         self.assertEqual([img.get('src') for img in home.images], ['banner.jpg'])
 
         article = Page(ROOT / 'writing/kansa/index.html')
