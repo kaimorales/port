@@ -1,22 +1,20 @@
 # Kai Murakami Morales
 
-Static portfolio hosted on GitHub Pages at [kmurakami.com](https://kmurakami.com). No build step, third-party scripts, or runtime network dependencies.
+Static portfolio hosted on GitHub Pages at [kmurakami.com](https://kmurakami.com). Open `index.html` directly, or serve this directory with any static file server. There is no build step.
 
-## Preview locally
+## Navigation
 
-```sh
-python3 -m http.server 8765 --bind 127.0.0.1
-```
+Choose a section or use the arrow keys to move between sections. Escape returns to the index. Every section has a shareable fragment URL, such as `#projects`. The desktop layout keeps the artwork on the right. Small screens put it above the text.
 
-Open http://127.0.0.1:8765/. Click the artwork or the sun and moon button to change themes. Click again during the transition to reverse it. The site opens in dark mode and remembers an explicit selection across both pages.
+Dark mode is the default. The theme button inverts the palette and remembers your choice across pages when browser storage is available. A separate control pauses the artwork. Reduced motion starts the scene paused and skips transitions. Without JavaScript, the page shows all sections as a single document.
 
 ## Rendering
 
-- `theme.js` reads the saved preference before first paint.
-- `cosmos.js` draws a stylized black hole using projected orbits, cached light and a moving ASCII character atlas. The lensing is an artistic approximation.
-- `transition.js` moves fragments of `garden.webp` into the disk with WebGL 2. Opening the files directly or using a browser without WebGL selects a simpler Canvas 2D particle effect.
-- Reduced motion keeps the artwork still and changes themes immediately. Without JavaScript the garden and all portfolio content are available.
-- `styles.css` serves local Inter and Geist Mono fonts. The font licenses are in `fonts/`.
+- `space.js` models the black hole, including projected accretion bands and an approximation of gravitational lensing.
+- `bodies.js` generates Saturn, the sun, and a cratered moon.
+- `cosmos.js` adds the galaxy, comet, and pulsar. It samples each scene on a grid, converts brightness to printable ASCII, and draws the characters from a local glyph atlas. When a section changes, it pairs characters by angle and radius and moves them into their new positions.
+- `transition.js` manages navigation, focus, history, and playback. `theme.js` restores the saved palette before first paint.
+- `space.png` is a static social preview. The live scenes are generated in the browser. Inter and Geist Mono are served from `fonts/` with their licenses.
 
 ## Verify
 
@@ -24,4 +22,4 @@ Open http://127.0.0.1:8765/. Click the artwork or the sun and moon button to cha
 python3 -B -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-Check both `index.html` and `writing/kansa/index.html` at phone and desktop widths. Exercise the toggle with the keyboard, reverse it mid-flight, reload, and check that reduced motion skips the animation.
+Check the homepage and Kansa article at desktop and mobile widths. Navigate during an unfinished transition, reload a section link, exercise Back and Forward, invert the palette, and check reduced motion.

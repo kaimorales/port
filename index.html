@@ -10,45 +10,36 @@
   <meta property="og:title" content="Kai Murakami Morales">
   <meta property="og:description" content="i’m interested in ai engineering, evals, and oss">
   <meta property="og:url" content="https://kmurakami.com/">
-  <meta property="og:image" content="https://kmurakami.com/garden.webp">
+  <meta property="og:image" content="https://kmurakami.com/space.png">
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
+  <script defer src="space.js"></script>
+  <script defer src="bodies.js"></script>
   <script defer src="cosmos.js"></script>
   <script defer src="transition.js"></script>
 </head>
-<body>
+<body class="portfolio">
+  <canvas id="cosmos" aria-hidden="true"></canvas>
   <main>
-    <div class="scene">
-      <img id="garden" src="garden.webp" alt="A willow over a lily pond surrounded by poppies, daisies and delphiniums" width="2172" height="724" fetchpriority="high">
-      <canvas id="cosmos" aria-hidden="true"></canvas>
-      <canvas id="orbit" aria-hidden="true"></canvas>
-    </div>
-    <header>
-      <button type="button" id="theme-toggle" hidden aria-label="Switch to light mode">
-        <svg viewBox="0 0 44 44" aria-hidden="true" width="38" height="38">
-          <g class="moon">
-            <path fill="currentColor" d="M23.3 6.5A15.4 15.4 0 1 0 37.6 27 14.2 14.2 0 0 1 23.3 6.5Z"/>
-            <path fill="currentColor" d="M32 4q.5 7 6 7.5Q32.5 12 32 19q-.6-7-6-7.5Q31.4 11 32 4ZM23.5 16q.4 4.2 3.8 4.5-3.4.3-3.8 4.5-.4-4.2-3.8-4.5 3.4-.3 3.8-4.5Z"/>
-            <circle cx="38" cy="21" r="1.3" fill="currentColor"/>
-          </g>
-          <g class="sun" fill="currentColor">
-            <circle cx="22" cy="22" r="9"/>
-            <path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M22 3v6m0 26v6M3 22h6m26 0h6M8.6 8.6l4.2 4.2m18.4 18.4 4.2 4.2m0-26.8-4.2 4.2M12.8 31.2l-4.2 4.2M15.1 5.4l2 4.6m9.8 24 2 4.6M5.4 28.9l4.6-2m24-9.8 4.6-2M5.4 15.1l4.6 2m24 9.8 4.6 2M15.1 38.6l2-4.6m9.8-24 2-4.6"/>
-          </g>
-        </svg>
-      </button>
-      <h1>Kai Murakami Morales</h1>
-      <p class="sub">I’m interested in AI engineering, evals, and OSS.</p>
-      <nav class="links" aria-label="Contact">
-        <a href="https://github.com/kaimorales" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/kaimorales" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://x.com/kmurakmi" target="_blank" rel="noopener noreferrer">X</a>
-        <a href="mailto:kaimorales75@gmail.com">Email</a>
+    <header id="home">
+      <h1 tabindex="-1">Kai Murakami Morales</h1>
+      <p class="sub">AI engineering, evals, and open source.</p>
+      <nav class="index" aria-label="Sections">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#writing">Writing</a>
+        <a href="#research">Research</a>
+        <a href="#awards">Awards</a>
+        <a href="#about">About</a>
       </nav>
     </header>
 
-    <section>
-      <h2>Experience</h2>
+    <nav class="paging" aria-label="Section navigation" hidden>
+      <a class="return" href="#home">Index</a>
+      <a class="next" href="#projects">Projects</a>
+    </nav>
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title" tabindex="-1">Experience</h2>
       <ul class="experience">
         <li><a href="https://harlen.ai" target="_blank" rel="noopener noreferrer">Harlen</a><span>Co-Founder</span><span class="when">feb 2026–present</span></li>
         <li><a href="https://www.tesla.com" target="_blank" rel="noopener noreferrer">Tesla</a><span>AI Engineer Intern</span><span class="when">sep–dec 2026</span></li>
@@ -61,34 +52,34 @@
       </ul>
     </section>
 
-    <section>
-      <h2>Projects</h2>
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" tabindex="-1">Projects</h2>
       <ul>
-        <li><a href="https://kansa.sh" target="_blank" rel="noopener noreferrer">Kansa</a> — open-source AI code reviewer in Rust that runs through your existing AI CLI (86.14% F1 on 25 Validation Bench PRs at ~$1.05 est. API cost; <a href="https://github.com/kaimorales/kansa" target="_blank" rel="noopener noreferrer">code</a>, <a href="writing/kansa/">write-up</a>).</li>
-        <li><a href="https://github.com/kaimorales/cadent" target="_blank" rel="noopener noreferrer">Cadent</a> — local macOS dictation in Rust, C++/Metal, and CoreML (~64 ms key-up, 2.9× fewer ASR errors, up to 24× faster local LLM rewrite).</li>
-        <li><a href="https://kaimorales.github.io/v02/" target="_blank" rel="noopener noreferrer">VO2</a> — n-of-1 wearable data analysis with changepoint detection, FDR-corrected correlations, and citation-backed RAG (1st, TartanHacks 2026).</li>
-        <li><a href="https://github.com/nguyenvdan/Colyni" target="_blank" rel="noopener noreferrer">Colyni</a> — distributed LLM inference pooling a room of MacBooks on a fork of exo (HooHacks 2026).</li>
-        <li><a href="https://cfbrank.org" target="_blank" rel="noopener noreferrer">cfbrank.org</a> — results-based college football Top 25 ranking algorithm.</li>
+        <li><a href="https://kansa.sh" target="_blank" rel="noopener noreferrer">Kansa</a><p>Open-source AI code reviewer in Rust that runs through your existing AI CLI (86.14% F1 on 25 Validation Bench PRs at ~$1.05 est. API cost; <a href="https://github.com/kaimorales/kansa" target="_blank" rel="noopener noreferrer">code</a>, <a href="writing/kansa/">write-up</a>).</p></li>
+        <li><a href="https://github.com/kaimorales/cadent" target="_blank" rel="noopener noreferrer">Cadent</a><p>Local macOS dictation in Rust, C++/Metal, and CoreML (~64 ms key-up, 2.9× fewer ASR errors, up to 24× faster local LLM rewrite).</p></li>
+        <li><a href="https://kaimorales.github.io/v02/" target="_blank" rel="noopener noreferrer">VO2</a><p>n-of-1 wearable data analysis with changepoint detection, FDR-corrected correlations, and citation-backed RAG (1st, TartanHacks 2026).</p></li>
+        <li><a href="https://github.com/nguyenvdan/Colyni" target="_blank" rel="noopener noreferrer">Colyni</a><p>Distributed LLM inference pooling a room of MacBooks on a fork of exo (HooHacks 2026).</p></li>
+        <li><a href="https://cfbrank.org" target="_blank" rel="noopener noreferrer">cfbrank.org</a><p>Results-based college football Top 25 ranking algorithm.</p></li>
       </ul>
     </section>
 
-    <section>
-      <h2>Writing</h2>
+    <section id="writing" aria-labelledby="writing-title">
+      <h2 id="writing-title" tabindex="-1">Writing</h2>
       <ul>
-        <li><a href="writing/kansa/">What improved my AI code reviewer, and what wasted tokens</a> <span class="when">(dec 2026)</span> — testing Kansa against stock Codex, unconditional verification, and extra-high reasoning across 25 unseen pull requests.</li>
+        <li><a href="writing/kansa/">What improved my AI code reviewer, and what wasted tokens</a> <span class="when">(dec 2026)</span><p>Testing Kansa against stock Codex, unconditional verification, and extra-high reasoning across 25 unseen pull requests.</p></li>
       </ul>
     </section>
 
-    <section>
-      <h2>Research</h2>
+    <section id="research" aria-labelledby="research-title">
+      <h2 id="research-title" tabindex="-1">Research</h2>
       <ul>
-        <li><a href="https://github.com/kaimorales/cadent#how-cadent-improves-these-models" target="_blank" rel="noopener noreferrer">Apple Silicon local inference profiling</a> — ggml-metal dispatch cliff (B=16→17), ANE vs. GPU contention, and a runtime CoreML FastConformer cache fix cutting LibriSpeech WER by 2.9×.</li>
-        <li><a href="https://www.moshi.pitt.edu/projects" target="_blank" rel="noopener noreferrer">Oncology symptom causal modeling (ROSA)</a> — per-participant GFCI causal discovery and SEM relating daily wearable activity to fatigue in metastatic cancer patients (UPMC / MoSHI Lab; code &amp; data are private).</li>
+        <li><a href="https://github.com/kaimorales/cadent#how-cadent-improves-these-models" target="_blank" rel="noopener noreferrer">Apple Silicon local inference profiling</a><p>ggml-metal dispatch cliff (B=16→17), ANE vs. GPU contention, and a runtime CoreML FastConformer cache fix cutting LibriSpeech WER by 2.9×.</p></li>
+        <li><a href="https://www.moshi.pitt.edu/projects" target="_blank" rel="noopener noreferrer">Oncology symptom causal modeling (ROSA)</a><p>Per-participant GFCI causal discovery and SEM relating daily wearable activity to fatigue in metastatic cancer patients (UPMC / MoSHI Lab; code &amp; data are private).</p></li>
       </ul>
     </section>
 
-    <section>
-      <h2>Awards</h2>
+    <section id="awards" aria-labelledby="awards-title">
+      <h2 id="awards-title" tabindex="-1">Awards</h2>
       <ul>
         <li>TartanHacks 2026 (CMU) — 1st place, Best AI for Decision Support</li>
         <li>Pitt Big Idea Competition (2026) — $5K winner</li>
@@ -96,13 +87,40 @@
       </ul>
     </section>
 
-    <section>
-      <h2>About</h2>
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title" tabindex="-1">About</h2>
       <div>
         <p>I study economics at the University of Pittsburgh. I grew up in Northern Virginia and spent six years in Tokyo (ASIJ), where I got into motorsports and photography.</p>
         <p>Outside of work I play soccer, watch college football, and build software projects in my free time.</p>
       </div>
     </section>
   </main>
+  <footer>
+    <nav class="links" aria-label="Contact">
+      <a href="https://github.com/kaimorales" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/kaimorales" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://x.com/kmurakmi" target="_blank" rel="noopener noreferrer">X</a>
+      <a href="mailto:kaimorales75@gmail.com">Email</a>
+    </nav>
+    <div class="controls">
+      <button type="button" id="motion" hidden aria-label="Pause animation">
+        <svg class="pause" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 5v14M16 5v14"/>
+        </svg>
+        <svg class="play" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 4l13 8-13 8Z"/>
+        </svg>
+      </button>
+      <button type="button" id="theme-toggle" hidden aria-label="Switch to light mode">
+        <svg class="sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5"/>
+          <path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"/>
+        </svg>
+        <svg class="moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.9 14.9A9.5 9.5 0 0 1 9.1 3.1a9.3 9.3 0 1 0 11.8 11.8Z"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
 </body>
 </html>

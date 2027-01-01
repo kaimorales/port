@@ -17,6 +17,7 @@ class Page(HTMLParser):
         self.charset = None
         self.main_count = 0
         self.scripts, self.buttons = [], {}
+        self.sections = {}
         self.lang = None
         self._tag = None
         self.feed(file.read_text())
@@ -50,6 +51,8 @@ class Page(HTMLParser):
             self.scripts.append(attrs)
         elif tag == 'button':
             self.buttons[attrs.get('id')] = attrs
+        elif tag == 'section' and attrs.get('id'):
+            self.sections[attrs['id']] = attrs
 
     def handle_endtag(self, tag):
         if tag == self._tag:
@@ -75,6 +78,13 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(home.main_count, 1)
         self.assertEqual(home.h1s, ['Kai Murakami Morales'])
         self.assertEqual(home.h2s, ['Experience', 'Projects', 'Writing', 'Research', 'Awards', 'About'])
+        for heading in home.h2s:
+            section_id = heading.lower()
+            with self.subTest(section=section_id):
+                self.assertIn(f'#{section_id}', home.refs)
+                self.assertIn(section_id, home.sections)
+                self.assertNotIn('hidden', home.sections[section_id], 'Panels must be readable without JS')
+                self.assertIn(home.sections[section_id].get('aria-labelledby'), home.ids)
         self.assertIn('https://kansa.sh', home.refs)
         self.assertIn('writing/kansa/', home.refs)
 
@@ -86,16 +96,18 @@ class SiteTests(unittest.TestCase):
 
     def test_theme_controls_and_local_scripts(self):
         expected_scripts = {
-            'index.html': ['theme.js', 'cosmos.js', 'transition.js'],
+            'index.html': ['theme.js', 'space.js', 'bodies.js', 'cosmos.js', 'transition.js'],
             'writing/kansa/index.html': ['theme.js', 'transition.js'],
         }
         for rel_path, expected in expected_scripts.items():
             with self.subTest(page=rel_path):
                 page = Page(ROOT / rel_path)
-                self.assertIn('theme-toggle', page.buttons)
-                toggle = page.buttons['theme-toggle']
-                self.assertTrue((toggle.get('aria-label') or '').strip())
-                self.assertIn('hidden', toggle, 'Hide the toggle until JavaScript is ready')
+                controls = ['theme-toggle', 'motion'] if rel_path == 'index.html' else ['theme-toggle']
+                for control in controls:
+                    self.assertIn(control, page.buttons)
+                    toggle = page.buttons[control]
+                    self.assertTrue((toggle.get('aria-label') or '').strip())
+                    self.assertIn('hidden', toggle, 'Hide the toggle until JavaScript is ready')
 
                 # Read the saved theme before painting, then load deferred scripts in order.
                 paths = []
@@ -108,10 +120,6 @@ class SiteTests(unittest.TestCase):
                 self.assertNotIn('defer', page.scripts[0])
                 for script in page.scripts[1:]:
                     self.assertIn('defer', script)
-
-        # The painting must be present even without JavaScript or canvas.
-        home = Page(ROOT / 'index.html')
-        self.assertIn('garden.webp', [urlsplit(img['src']).path for img in home.images])
 
     def test_local_fonts(self):
         css = (ROOT / 'styles.css').read_text()
@@ -171,9 +179,11 @@ class SiteTests(unittest.TestCase):
                 self.assertIn('og:description', page.meta_props)
                 self.assertEqual(page.meta_props.get('og:url'), expected_url)
                 og_image = page.meta_props.get('og:image', '')
-                self.assertTrue(og_image.startswith(origin), f'Unexpected og:image URL: {og_image}')
+                self.assertEqual(og_image, f'{origin}space.png')
                 image_path = ROOT / unquote(urlsplit(og_image).path).lstrip('/')
                 self.assertTrue(image_path.is_file(), f'Missing og:image asset: {image_path}')
+                with image_path.open('rb') as image:
+                    self.assertEqual(image.read(8), b'\x89PNG\r\n\x1a\n')
 
 
 if __name__ == '__main__':
