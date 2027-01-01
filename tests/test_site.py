@@ -80,6 +80,9 @@ class SiteTests(unittest.TestCase):
         pages = {
             'index.html': 'Kai Murakami Morales',
             'about/index.html': 'About',
+            'blog/index.html': 'Blog',
+            'books/index.html': 'Books',
+            'projects/index.html': 'Projects',
             'work/index.html': 'Work',
             'photography/index.html': 'In motion',
             'writing/kansa/index.html': 'What improved my AI code reviewer, and what wasted tokens',
@@ -91,17 +94,25 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(page.lang, 'en')
                 self.assertEqual(page.main_count, 1)
                 self.assertEqual(page.h1s, [title])
+                scripts = {
+                    'index.html': ['home.js'],
+                    'work/index.html': ['../home.js'],
+                    'projects/index.html': ['activity.js'],
+                }
+                self.assertEqual([item['src'] for item in page.scripts], scripts.get(path, []))
+                for script in page.scripts:
+                    self.assertIn('defer', script)
                 if path != 'index.html':
-                    self.assertFalse(page.scripts)
                     self.assertIn('../' * path.count('/') + 'index.html', page.refs)
 
     def test_homepage(self):
         home = Page(ROOT / 'index.html')
         self.assertFalse(home.h2s)
-        self.assertEqual([script.get('src') for script in home.scripts], ['home.js'])
-        self.assertIn('defer', home.scripts[0])
-        for page in ('photography', 'writing/kansa', 'work', 'about'):
-            self.assertIn(f'{page}/index.html', home.refs)
+        self.assertEqual([link for link in home.refs if link.endswith('/index.html')], [
+            'photography/index.html', 'blog/index.html', 'work/index.html',
+            'projects/index.html', 'books/index.html', 'about/index.html'
+        ])
+        self.assertEqual([link['aria-label'] for link in home.blank_links], ['GitHub', 'LinkedIn', 'X'])
         self.assertIn('mailto:kaimorales75@gmail.com', home.refs)
         self.assertEqual([img.get('src') for img in home.images], ['photography/spray.jpg'])
         self.assertEqual((home.images[0]['width'], home.images[0]['height']), ('1600', '666'))
@@ -114,14 +125,26 @@ class SiteTests(unittest.TestCase):
 
     def test_work_sections(self):
         work = Page(ROOT / 'work/index.html')
-        self.assertEqual(work.h2s, ['Projects', 'Writing', 'Research', 'Experience'])
+        self.assertEqual(work.h2s, ['Research', 'Experience'])
         for heading in work.h2s:
             with self.subTest(section=heading):
                 section = work.sections[heading.lower()]
                 self.assertNotIn('hidden', section)
                 self.assertIn(section.get('aria-labelledby'), work.ids)
-        self.assertIn('https://kansa.sh', work.refs)
-        self.assertIn('../writing/kansa/index.html', work.refs)
+
+    def test_projects_and_blog(self):
+        projects = Page(ROOT / 'projects/index.html')
+        self.assertIn('https://kansa.sh', projects.refs)
+        self.assertIn('calendar', projects.ids)
+        self.assertIn('https://github.com/kaimorales', projects.refs)
+        self.assertIn('../writing/kansa/index.html', projects.refs)
+        self.assertIn('../writing/kansa/index.html', Page(ROOT / 'blog/index.html').refs)
+        self.assertIn('../../blog/index.html', Page(ROOT / 'writing/kansa/index.html').refs)
+
+    def test_books(self):
+        books = Page(ROOT / 'books/index.html')
+        self.assertEqual([img['src'] for img in books.images], ['stoner.jpg', 'eden.jpg'])
+        self.assertEqual(len(books.blank_links), 2)
 
     def test_earlier_roles_start_collapsed(self):
         work = Page(ROOT / 'work/index.html')
@@ -192,6 +215,9 @@ class SiteTests(unittest.TestCase):
         expectations = [
             ('index.html', origin, 'website', 'Kai Murakami Morales'),
             ('about/index.html', f'{origin}about/', 'website', 'About — Kai Murakami Morales'),
+            ('blog/index.html', f'{origin}blog/', 'website', 'Blog — Kai Murakami Morales'),
+            ('books/index.html', f'{origin}books/', 'website', 'Books — Kai Murakami Morales'),
+            ('projects/index.html', f'{origin}projects/', 'website', 'Projects — Kai Murakami Morales'),
             ('work/index.html', f'{origin}work/', 'website', 'Work — Kai Murakami Morales'),
             ('photography/index.html', f'{origin}photography/', 'website', 'In motion — Photographs by Kai Murakami Morales'),
             ('writing/kansa/index.html', f'{origin}writing/kansa/', 'article', 'What improved my AI code reviewer, and what wasted tokens'),

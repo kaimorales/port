@@ -1,27 +1,33 @@
-// Keep links to the original single-page portfolio working.
+// Resolve old fragment links relative to this script, even from work/index.html.
 const section = location.hash.slice(1);
-if (section === 'about') {
-  location.replace('about/index.html');
-} else if (['writing', 'projects', 'research', 'experience'].includes(section)) {
-  location.replace('work/index.html#' + section);
+const destination = new Map([
+  ['about', 'about/index.html'],
+  ['writing', 'blog/index.html'],
+  ['projects', 'projects/index.html'],
+  ['research', 'work/index.html#research'],
+  ['experience', 'work/index.html#experience']
+]).get(section);
+if (destination && !document.getElementById(section)) {
+  location.replace(new URL(destination, document.currentScript.src));
 }
 
 const clock = document.querySelector('.clock time');
-const pittsburgh = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/New_York',
-  hourCycle: 'h23',
-  hour: '2-digit',
-  minute: '2-digit',
-  second: '2-digit',
-  timeZoneName: 'short'
-});
+if (clock) {
+  const pittsburgh = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York',
+    hourCycle: 'h23',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  });
 
-function showTime() {
-  const now = new Date();
-  clock.dateTime = now.toISOString();
-  clock.textContent = pittsburgh.format(now);
+  function showTime() {
+    const now = new Date();
+    clock.dateTime = now.toISOString();
+    clock.textContent = pittsburgh.format(now);
+  }
+
+  showTime();
+  clock.hidden = false;
+  setInterval(showTime, 1000);
 }
-
-showTime();
-clock.hidden = false;
-setInterval(showTime, 1000);

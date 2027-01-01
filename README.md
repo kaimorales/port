@@ -2,11 +2,15 @@
 
 Static portfolio hosted on GitHub Pages at [kmurakami.com](https://kmurakami.com). Open `index.html` directly. There is no build step.
 
-The homepage links to [photography](photography/index.html), the [Kansa essay](writing/kansa/index.html), [work](work/index.html), [about](about/index.html), and email. The pages share `styles.css`. The fonts in `fonts/` are served locally with their licenses.
+The homepage links to [photos](photography/index.html), [blog](blog/index.html), [work](work/index.html), [projects](projects/index.html), [books](books/index.html), and [about](about/index.html). All pages share `styles.css`. The fonts in `fonts/` are served locally with their licenses.
 
-The homepage uses Kai Murakami Morales’s photograph `photography/spray.jpg`, the first of his seven photographs in *In motion*. About features Camille Pissarro’s landscape in `banner.jpg`.
+## Data and assets
 
-Only the homepage loads `home.js`. It displays Pittsburgh time using the America/New_York time zone and redirects old section links to Work or About. Without JavaScript, the city and all navigation links remain visible.
+- The homepage uses Kai Murakami Morales’s photograph `photography/spray.jpg`, the first of his seven photographs in *In motion*. About features Camille Pissarro’s landscape in `banner.jpg`.
+- The Books page links to the publishers of [*Stoner*](https://www.nyrb.com/products/stoner) and [*East of Eden*](https://www.penguinrandomhouse.com/books/541274/east-of-eden-by-john-steinbeck/). The jacket thumbnails come from those editions.
+- GitHub, LinkedIn and X marks come from [Simple Icons v12](https://github.com/simple-icons/simple-icons/tree/12.4.0).
+- `home.js` displays Pittsburgh time using America/New_York and redirects old section bookmarks on the homepage and Work.
+- Only Projects requests the public calendar for [@kaimorales](https://github.com/kaimorales) through the [GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api). The browser requests it on page load, when returning to the tab, and every 15 minutes while visible. The upstream data may be cached. No API key is needed. If a refresh fails, the profile link and any previously loaded graph remain available.
 
 ## Verify
 
@@ -14,4 +18,4 @@ Only the homepage loads `home.js`. It displays Pittsburgh time using the America
 python3 -B -m unittest discover -s tests -v
 ```
 
-Check the homepage at desktop and phone widths. Verify the Pittsburgh clock from another time zone, open each page, and follow its return link. On Work, expand Earlier roles. Open a full-size photo and check that the essay table and code diff scroll within their containers on narrow screens.
+Check the homepage at desktop and phone widths. Verify the clock from another time zone and follow each link. On Work, expand Earlier roles. On Projects, check the calendar with a pointer and the arrow keys. With JavaScript disabled, navigation, contact links, and the GitHub profile link should still work.
