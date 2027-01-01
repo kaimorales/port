@@ -1,7 +1,8 @@
-"""Check the structure, links, assets, metadata, and zero-JS constraint of the static site."""
+"""Check static content, theme controls, links, assets, and metadata."""
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,7 +15,8 @@ class Page(HTMLParser):
         self.meta_names, self.meta_props, self.canonicals = {}, {}, []
         self.images, self.blank_links = [], []
         self.charset = None
-        self.main_count, self.script_count = 0, 0
+        self.main_count = 0
+        self.scripts, self.buttons = [], {}
         self.lang = None
         self._tag = None
         self.feed(file.read_text())
@@ -45,7 +47,9 @@ class Page(HTMLParser):
         elif tag == 'main':
             self.main_count += 1
         elif tag == 'script':
-            self.script_count += 1
+            self.scripts.append(attrs)
+        elif tag == 'button':
+            self.buttons[attrs.get('id')] = attrs
 
     def handle_endtag(self, tag):
         if tag == self._tag:
@@ -62,14 +66,13 @@ class Page(HTMLParser):
 
 
 class SiteTests(unittest.TestCase):
-    def test_zero_js_pages_with_expected_sections(self):
+    def test_static_pages_with_expected_sections(self):
         html_files = sorted(f.relative_to(ROOT).as_posix() for f in ROOT.rglob('*.html'))
         self.assertEqual(html_files, ['index.html', 'writing/kansa/index.html'])
 
         home = Page(ROOT / 'index.html')
         self.assertEqual(home.lang, 'en')
         self.assertEqual(home.main_count, 1)
-        self.assertEqual(home.script_count, 0)
         self.assertEqual(home.h1s, ['Kai Murakami Morales'])
         self.assertEqual(home.h2s, ['Experience', 'Projects', 'Writing', 'Research', 'Awards', 'About'])
         self.assertIn('https://kansa.sh', home.refs)
@@ -78,9 +81,45 @@ class SiteTests(unittest.TestCase):
         article = Page(ROOT / 'writing/kansa/index.html')
         self.assertEqual(article.lang, 'en')
         self.assertEqual(article.main_count, 1)
-        self.assertEqual(article.script_count, 0)
         self.assertEqual(article.h1s, ['What improved my AI code reviewer, and what wasted tokens'])
         self.assertIn('../../', article.refs)
+
+    def test_theme_controls_and_local_scripts(self):
+        expected_scripts = {
+            'index.html': ['theme.js', 'cosmos.js', 'transition.js'],
+            'writing/kansa/index.html': ['theme.js', 'transition.js'],
+        }
+        for rel_path, expected in expected_scripts.items():
+            with self.subTest(page=rel_path):
+                page = Page(ROOT / rel_path)
+                self.assertIn('theme-toggle', page.buttons)
+                toggle = page.buttons['theme-toggle']
+                self.assertTrue((toggle.get('aria-label') or '').strip())
+                self.assertIn('hidden', toggle, 'Hide the toggle until JavaScript is ready')
+
+                # Read the saved theme before painting, then load deferred scripts in order.
+                paths = []
+                for script in page.scripts:
+                    src = urlsplit(script.get('src', ''))
+                    self.assertFalse(src.scheme or src.netloc, f'Expected local script: {src.geturl()}')
+                    self.assertNotIn('async', script)
+                    paths.append(Path(src.path).name)
+                self.assertEqual(paths, expected)
+                self.assertNotIn('defer', page.scripts[0])
+                for script in page.scripts[1:]:
+                    self.assertIn('defer', script)
+
+        # The painting must be present even without JavaScript or canvas.
+        home = Page(ROOT / 'index.html')
+        self.assertIn('garden.webp', [urlsplit(img['src']).path for img in home.images])
+
+    def test_local_fonts(self):
+        css = (ROOT / 'styles.css').read_text()
+        fonts = re.findall(r'fonts/[\w.-]+\.woff2', css)
+        self.assertTrue(fonts)
+        for ref in fonts:
+            with self.subTest(font=ref):
+                self.assertEqual((ROOT / ref).read_bytes()[:4], b'wOF2')
 
     def test_every_local_link_and_asset_resolves(self):
         for file in sorted(ROOT.rglob('*.html')):
@@ -95,6 +134,7 @@ class SiteTests(unittest.TestCase):
                         target = target / 'index.html'
                     self.assertTrue(target.is_relative_to(ROOT))
                     self.assertTrue(target.is_file(), f'Missing local target: {ref}')
+                    self.assertGreater(target.stat().st_size, 0, f'Empty local target: {ref}')
                     if url.fragment:
                         target_page = page if target == file else Page(target)
                         self.assertIn(url.fragment, target_page.ids, f'Missing fragment target: {ref}')
