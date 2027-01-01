@@ -1,7 +1,6 @@
 // Resolve old fragment links relative to this script, even from work/index.html.
 const section = location.hash.slice(1);
 const destination = new Map([
-  ['about', 'about/index.html'],
   ['writing', 'blog/index.html'],
   ['projects', 'projects/index.html'],
   ['research', 'work/index.html#research'],

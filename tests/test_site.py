@@ -89,7 +89,6 @@ class SiteTests(unittest.TestCase):
     def test_page_structure(self):
         pages = {
             'index.html': 'Kai Murakami Morales',
-            'about/index.html': 'About',
             'blog/index.html': 'Blog',
             'books/index.html': 'Books',
             'projects/index.html': 'Projects',
@@ -122,21 +121,12 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('Pittsburgh, PA', (ROOT / 'index.html').read_text())
         self.assertEqual([link for link in home.refs if link.endswith('/index.html')], [
             'photography/index.html', 'blog/index.html', 'work/index.html',
-            'projects/index.html', 'books/index.html', 'about/index.html'
+            'projects/index.html', 'books/index.html'
         ])
         self.assertEqual([link['aria-label'] for link in home.blank_links], ['GitHub', 'LinkedIn', 'X'])
         self.assertIn('mailto:kaimorales75@gmail.com', home.refs)
         self.assertEqual([img.get('src') for img in home.images], ['photography/spray.jpg'])
         self.assertEqual((home.images[0]['width'], home.images[0]['height']), ('1600', '666'))
-
-    def test_about(self):
-        about = Page(ROOT / 'about/index.html')
-        self.assertEqual(
-            [(img['src'], img['width'], img['height']) for img in about.images],
-            [('kai.jpg', '400', '400'), ('../banner.jpg', '1600', '604')],
-        )
-        self.assertIn('mailto:kaimorales75@gmail.com', about.refs)
-        self.assertIn('<figcaption>Camille Pissarro</figcaption>', (ROOT / 'about/index.html').read_text())
 
     def test_work_sections(self):
         work = Page(ROOT / 'work/index.html')
@@ -236,7 +226,6 @@ class SiteTests(unittest.TestCase):
         origin = f'https://{domain}/'
         expectations = [
             ('index.html', origin, 'website', 'Kai Murakami Morales'),
-            ('about/index.html', f'{origin}about/', 'website', 'About — Kai Murakami Morales'),
             ('blog/index.html', f'{origin}blog/', 'website', 'Blog — Kai Murakami Morales'),
             ('books/index.html', f'{origin}books/', 'website', 'Books — Kai Murakami Morales'),
             ('projects/index.html', f'{origin}projects/', 'website', 'Projects — Kai Murakami Morales'),

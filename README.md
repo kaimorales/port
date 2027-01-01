@@ -2,11 +2,11 @@
 
 Static portfolio hosted on GitHub Pages at [kmurakami.com](https://kmurakami.com). Open `index.html` directly. There is no build step.
 
-The homepage links to [photos](photography/index.html), [blog](blog/index.html), [work](work/index.html), [projects](projects/index.html), [books](books/index.html), and [about](about/index.html). All pages share `styles.css`. The fonts in `fonts/` are served locally with their licenses.
+The homepage links to [photos](photography/index.html), [blog](blog/index.html), [work](work/index.html), [projects](projects/index.html), and [books](books/index.html). All pages share `styles.css`. The fonts in `fonts/` are served locally with their licenses.
 
 ## Data and assets
 
-- The homepage uses Kai Murakami Morales’s photograph `photography/spray.jpg`, the first of his seven photographs in *Photos*. About pairs Kai’s portrait in `about/kai.jpg` with Camille Pissarro’s landscape in `banner.jpg`.
+- The homepage uses Kai Murakami Morales’s photograph `photography/spray.jpg`, the first of his seven photographs in *Photos*. Several pages use Camille Pissarro’s landscape in `banner.jpg` for link previews.
 - [Books](books/index.html) is a static snapshot of [Kai’s Goodreads shelf](https://www.goodreads.com/user/show/176253177-kai). Add new reads in descending finish order, keep undated books last, mark favorites with `data-favorite`, and update the two counts. The local jacket thumbnails come from New York Review Books, Penguin Random House, Amazon and Apple Books.
 - GitHub, LinkedIn and X marks come from [Simple Icons v12](https://github.com/simple-icons/simple-icons/tree/12.4.0).
 - `home.js` shows Eastern time (EST or EDT) using America/New_York and redirects old section bookmarks on the homepage and Work.

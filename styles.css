@@ -228,16 +228,6 @@ details .experience { margin-top: 0.75rem; }
   .essay time { display: block; margin-top: 0.25rem; }
 }
 
-/* About */
-.about .portrait {
-  float: right;
-  width: clamp(5rem, 23%, 8rem);
-  margin: 0.25rem 0 1rem clamp(1rem, 5vw, 2rem);
-}
-.about p { line-height: 1.65; }
-.about address { margin-top: 1.5rem; font-style: normal; }
-.about figure { margin-top: 2.5rem; }
-
 .photographs a[id], .shelf li[id] { scroll-margin-top: 2rem; }
 
 /* Books */
