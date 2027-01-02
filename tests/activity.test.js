@@ -49,3 +49,16 @@ test('a single extreme day leaves established shades intact', () => {
   for (const { count } of days) assert.equal(after(count), before(count));
   assert.equal(after(1000000), 4);
 });
+
+test('GitHub calendar parser matches tooltip IDs and rejects missing counts', async () => {
+  const { parseCalendar } = await import('../calendar/parse.mjs');
+  const html = Array.from({ length: 366 }, (_, i) => {
+    const date = new Date(Date.UTC(2028, 0, i + 1)).toISOString().slice(0, 10);
+    const value = ['No contributions', '1 contribution', '1,234 contributions'][i] || '2 contributions';
+    return `<td data-date="${date}" id="cell-${i}"></td><tool-tip for="cell-${i}">${value} on Monday</tool-tip>`;
+  }).reverse().join('');
+  const days = parseCalendar(html, 2028);
+  assert.equal(days.length, 366);
+  assert.deepEqual(days.slice(0, 3).map(day => day.count), [0, 1, 1234]);
+  assert.throws(() => parseCalendar(html.replace('for="cell-1"', ''), 2028), /Incomplete/);
+});

@@ -24,6 +24,7 @@ function calendarScale(days) {
   return count => Math.min(4, Math.ceil(4 * Math.log1p(count) / range));
 }
 
+let selected;
 function draw(days, today) {
   const year = today.slice(0, 4);
   const lastDay = days.findIndex(day => day.date === today);
@@ -48,7 +49,8 @@ function draw(days, today) {
   calendar.setAttribute('role', 'group');
   calendar.setAttribute('aria-label', total + '. Use arrow keys to explore daily counts.');
 
-  let selected;
+  if (selected <= lastDay) show(selected);
+  else selected = undefined;
   function show(index) {
     cells[selected]?.classList.remove('selected');
     selected = index;
@@ -90,7 +92,7 @@ function draw(days, today) {
 async function loadCalendar() {
   const today = todayInEasternTime();
   const year = Number(today.slice(0, 4));
-  const response = await fetch('https://github-contributions-api.jogruber.de/v4/kaimorales?y=' + year, {
+  const response = await fetch('https://kmurakami-calendar.vercel.app/api/contributions', {
     referrerPolicy: 'no-referrer',
     credentials: 'omit',
     signal: AbortSignal.timeout(8000)
@@ -105,16 +107,22 @@ async function loadCalendar() {
     Number.isSafeInteger(count) && count >= 0
   )) return;
   if (today !== todayInEasternTime()) return;
-  if (calendar.dataset.year === String(year) &&
-      (document.activeElement === calendar || calendar.matches(':hover'))) return;
   draw(contributions, today);
 }
 
-// The profile link remains usable if the public feed is unavailable.
-function refresh() {
-  if (!document.hidden) loadCalendar().catch(() => {});
+let loading = false;
+async function refresh() {
+  if (document.hidden || loading) return;
+  loading = true;
+  try {
+    await loadCalendar();
+  } catch {
+    // Keep the last successful calendar and retry on the next tick.
+  } finally {
+    loading = false;
+  }
 }
 
 refresh();
-setInterval(refresh, 15 * 60 * 1000);
+setInterval(refresh, 60_000);
 document.addEventListener('visibilitychange', refresh);
