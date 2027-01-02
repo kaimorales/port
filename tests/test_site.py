@@ -108,8 +108,10 @@ class SiteTests(unittest.TestCase):
                     'work/index.html': ['../home.js'],
                     'books/index.html': ['shelf.js'],
                 }
-                self.assertEqual([urlsplit(item['src']).path for item in page.scripts], scripts.get(path, []))
-                for script in page.scripts:
+                self.assertEqual([urlsplit(item['src']).path for item in page.scripts],
+                                 ["../" * path.count("/") + "theme.js"] + scripts.get(path, []))
+                self.assertNotIn('defer', page.scripts[0])
+                for script in page.scripts[1:]:
                     self.assertIn('defer', script)
                 if path != 'index.html':
                     self.assertIn('../' * path.count('/') + 'index.html', page.refs)
@@ -175,7 +177,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('photography/index.html', Page(ROOT / 'index.html').refs)
         gallery = Page(ROOT / 'photography/index.html')
         self.assertEqual(gallery.h1s, ['Photos'])
-        self.assertFalse(gallery.scripts)
+        self.assertEqual([s['src'] for s in gallery.scripts], ['../theme.js'])
         self.assertIn('../index.html', gallery.refs)
         images = {img['src'] for img in gallery.images}
         self.assertEqual(len(images), 7)
