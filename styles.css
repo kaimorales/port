@@ -351,10 +351,10 @@ details .experience { margin-top: 0.75rem; }
   border-radius: 15%;
 }
 #calendar span:not([data-day]) { opacity: 0.5; }
-#calendar [data-level="1"] { background: light-dark(#bfc4c2, #495352); }
-#calendar [data-level="2"] { background: light-dark(#929d9c, #708582); }
-#calendar [data-level="3"] { background: light-dark(#5f6a6a, #9eb5b1); }
-#calendar [data-level="4"] { background: light-dark(#313b3c, #d0e6e0); }
+#calendar [data-level="1"] { background: light-dark(#b6d5bc, #30533f); }
+#calendar [data-level="2"] { background: light-dark(#78b392, #438563); }
+#calendar [data-level="3"] { background: light-dark(#39845e, #68ba87); }
+#calendar [data-level="4"] { background: light-dark(#155536, #a0e8aa); }
 #calendar .selected { outline: 1px solid var(--ink); outline-offset: 1px; }
 
 /* Photographs */
