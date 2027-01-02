@@ -15,18 +15,19 @@ function todayInEasternTime() {
   return year + '-' + month + '-' + day;
 }
 
-// The feed can assign the same level to days with 2 and 165 contributions.
-// Keep the scale stable as new days arrive.
-function contributionLevel(count) {
-  if (count >= 100) return 4;
-  if (count >= 25) return 3;
-  if (count >= 5) return 2;
-  return count > 0 ? 1 : 0;
+// Scale against the 95th percentile of active days so a rare spike
+// doesn't flatten the rest of the year. Log spacing separates quieter days.
+function calendarScale(days) {
+  const counts = days.map(day => day.count).filter(count => count > 0).sort((a, b) => a - b);
+  const peak = counts[Math.ceil(counts.length * 0.95) - 1] ?? 1;
+  const range = Math.log1p(peak);
+  return count => Math.min(4, Math.ceil(4 * Math.log1p(count) / range));
 }
 
 function draw(days, today) {
   const year = today.slice(0, 4);
   const lastDay = days.findIndex(day => day.date === today);
+  const contributionLevel = calendarScale(days.slice(0, lastDay + 1));
   const cells = days.map(({ count }, index) => {
     const cell = document.createElement('span');
     if (index <= lastDay) {

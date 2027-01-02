@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const test = require('node:test');
 
-test('calendar shades follow counts even when the feed reports level 4 for every day', () => {
+function loadCalendar() {
   const calendar = {
     dataset: {},
     replaceChildren(...cells) { this.cells = cells; },
@@ -19,10 +19,33 @@ test('calendar shades follow counts even when the feed reports level 4 for every
     setInterval() {}
   };
   vm.runInNewContext(fs.readFileSync(require.resolve('../activity.js'), 'utf8'), context);
-  const days = [0, 1, 2, 4, 5, 24, 25, 99, 100, 167, 0].map((count, i) => ({
+  return { calendar, context };
+}
+
+test('log shading ignores feed levels and future days', () => {
+  const { calendar, context } = loadCalendar();
+  const days = [0, 1, 2, 4, 5, 24, 25, 99, 100, 167, 1000000].map((count, i) => ({
     date: '2027-01-' + String(i + 1).padStart(2, '0'), count, level: 4
   }));
   context.draw(days, '2027-01-10');
   assert.deepEqual(calendar.cells.map(cell => cell.dataset.level),
-    [0, 1, 1, 1, 2, 2, 3, 3, 4, 4, undefined]);
+    [0, 1, 1, 2, 2, 3, 3, 4, 4, 4, undefined]);
+});
+
+test('the same count adapts to activity across the year', () => {
+  const { context } = loadCalendar();
+  const scale = counts => context.calendarScale(counts.map(count => ({ count })));
+  assert.equal(scale([0, 0])(0), 0);
+  assert.equal(scale([2])(2), 4);
+  assert.equal(scale([2, 167])(2), 1);
+  assert.equal(scale([2, 167])(167), 4);
+});
+
+test('a single extreme day leaves established shades intact', () => {
+  const { context } = loadCalendar();
+  const days = Array.from({ length: 19 }, (_, i) => ({ count: i + 1 }));
+  const before = context.calendarScale(days);
+  const after = context.calendarScale([...days, { count: 1000000 }]);
+  for (const { count } of days) assert.equal(after(count), before(count));
+  assert.equal(after(1000000), 4);
 });
