@@ -18,3 +18,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 -B -m unittest discover -s tests -p 'test_*.py' -v
+      - run: node --test tests/activity.test.js

@@ -15,13 +15,22 @@ function todayInEasternTime() {
   return year + '-' + month + '-' + day;
 }
 
+// The feed can assign the same level to days with 2 and 165 contributions.
+// Keep the scale stable as new days arrive.
+function contributionLevel(count) {
+  if (count >= 100) return 4;
+  if (count >= 25) return 3;
+  if (count >= 5) return 2;
+  return count > 0 ? 1 : 0;
+}
+
 function draw(days, today) {
   const year = today.slice(0, 4);
   const lastDay = days.findIndex(day => day.date === today);
-  const cells = days.map(({ level }, index) => {
+  const cells = days.map(({ count }, index) => {
     const cell = document.createElement('span');
     if (index <= lastDay) {
-      cell.dataset.level = level;
+      cell.dataset.level = contributionLevel(count);
       cell.dataset.day = index;
     }
     return cell;
@@ -90,10 +99,9 @@ async function loadCalendar() {
   const start = Date.UTC(year, 0, 1);
   const expectedDays = (Date.UTC(year + 1, 0, 1) - start) / 86400000;
   if (!Array.isArray(contributions) || contributions.length !== expectedDays) return;
-  if (!contributions.every(({ date, count, level }, i) =>
+  if (!contributions.every(({ date, count }, i) =>
     date === new Date(start + i * 86400000).toISOString().slice(0, 10) &&
-    Number.isSafeInteger(count) && count >= 0 &&
-    Number.isInteger(level) && level >= 0 && level <= 4
+    Number.isSafeInteger(count) && count >= 0
   )) return;
   if (today !== todayInEasternTime()) return;
   if (calendar.dataset.year === String(year) &&
